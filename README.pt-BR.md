@@ -16,6 +16,11 @@
 
 **100% gratuito e de código aberto.** Sem anúncios, sem conta, sem assinatura, sem versão paga. Funciona totalmente offline e não envia nada para lugar nenhum.
 
+<p align="center">
+<img src="assets/screenshots/01-tela-inicial.png" alt="Tela principal do PassSecure" width="420">
+<img src="assets/screenshots/02-senha-muito-forte.png" alt="Criando a senha com o medidor de força" width="420">
+</p>
+
 ## O que ele faz
 
 Escolha uma pasta e crie uma senha. O PassSecure criptografa todos os arquivos dela e esconde os nomes. Depois disso:

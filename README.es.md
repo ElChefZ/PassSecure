@@ -16,6 +16,11 @@
 
 **100% gratuito y de código abierto.** Sin anuncios, sin cuenta, sin suscripción, sin versión de pago. Funciona totalmente sin conexión y no envía nada a ningún sitio.
 
+<p align="center">
+<img src="assets/screenshots/01-tela-inicial.png" alt="Ventana principal de PassSecure" width="420">
+<img src="assets/screenshots/02-senha-muito-forte.png" alt="Creando la contraseña con el medidor de fuerza" width="420">
+</p>
+
 ## Qué hace
 
 Elige una carpeta y crea una contraseña. PassSecure cifra todos los archivos que contiene y oculta los nombres. A partir de ahí:

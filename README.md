@@ -16,6 +16,11 @@
 
 **100% free and open source.** No ads, no account, no subscription, no paid tier. It works fully offline and sends nothing anywhere.
 
+<p align="center">
+<img src="assets/screenshots/01-tela-inicial.png" alt="PassSecure main window" width="420">
+<img src="assets/screenshots/02-senha-muito-forte.png" alt="Creating a password with the strength meter" width="420">
+</p>
+
 ## What it does
 
 Pick a folder and set a password. PassSecure encrypts every file inside it and hides the names. After that:
