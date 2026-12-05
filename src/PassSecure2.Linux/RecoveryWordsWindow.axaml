@@ -1,7 +1,8 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:PassSecure2.Linux"
         x:Class="PassSecure2.Linux.RecoveryWordsWindow"
-        Title="Palavras de recuperação" Width="580" SizeToContent="Height" CanResize="False"
+        Title="{l:T 'Palavras de recuperação'}" Width="580" SizeToContent="Height" CanResize="False"
         WindowStartupLocation="CenterOwner" Icon="/Assets/passsecure.png">
     <StackPanel Margin="24,22,24,22">
         <DockPanel Margin="0,0,0,14">
@@ -9,17 +10,17 @@
                 <PathIcon Data="{StaticResource IconKey}" Foreground="{StaticResource PsWarningBrush}"/>
             </Border>
             <StackPanel VerticalAlignment="Center">
-                <TextBlock Text="Anote estas 12 palavras" Classes="title"/>
-                <TextBlock Classes="body" Margin="0,3,0,0" Text="Em papel, nesta ordem. Elas abrem a pasta se você esquecer a senha."/>
+                <TextBlock Text="{l:T 'Anote estas 12 palavras'}" Classes="title"/>
+                <TextBlock Classes="body" Margin="0,3,0,0" Text="{l:T 'Em papel, nesta ordem. Elas abrem a pasta se você esquecer a senha.'}"/>
             </StackPanel>
         </DockPanel>
         <TextBox x:Name="WordsBox" IsReadOnly="True" FontSize="16" FontFamily="monospace" AcceptsReturn="True"
                  TextWrapping="Wrap" Padding="14,12" Margin="0,0,0,12"/>
         <TextBlock Classes="body" FontWeight="SemiBold" Foreground="{StaticResource PsTextBrush}" Margin="0,0,0,14"
-                   Text="Elas não ficam salvas em lugar nenhum e não serão mostradas de novo."/>
+                   Text="{l:T 'Elas não ficam salvas em lugar nenhum e não serão mostradas de novo.'}"/>
         <DockPanel>
-            <Button x:Name="CloseButton" DockPanel.Dock="Right" Classes="primary" Content="Fechar" IsEnabled="False" Click="Close_Click"/>
-            <CheckBox x:Name="ConfirmCheck" Content="Anotei as palavras" VerticalAlignment="Center"/>
+            <Button x:Name="CloseButton" DockPanel.Dock="Right" Classes="primary" Content="{l:T 'Fechar'}" IsEnabled="False" Click="Close_Click"/>
+            <CheckBox x:Name="ConfirmCheck" Content="{l:T 'Anotei as palavras'}" VerticalAlignment="Center"/>
         </DockPanel>
     </StackPanel>
 </Window>

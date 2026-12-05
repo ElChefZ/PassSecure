@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 VERSION="$(grep -oP '(?<=<Version>)[^<]+' src/PassSecure2.Linux/PassSecure2.Linux.csproj)"
-[ -x linux/publish/PassSecure ] || { echo "Rode antes: bash linux/build.sh"; exit 1; }
+[ -x linux/publish/PassSecure ] || { echo "Run bash linux/build.sh first."; exit 1; }
 NAME="PassSecure-$VERSION-linux-x64"
 STAGE="$(mktemp -d)"
 DEST="$STAGE/$NAME"
@@ -18,5 +18,5 @@ mkdir -p release
 tar -C "$STAGE" --owner=0 --group=0 --numeric-owner -czf "release/PassSecure-linux-x64.tar.gz" "$NAME"
 rm -rf "$STAGE"
 ( cd release && sha256sum PassSecure-linux-x64.tar.gz > SHA256SUMS-linux.txt )
-echo "Pronto: release/PassSecure-linux-x64.tar.gz ($VERSION)"
+echo "Done: release/PassSecure-linux-x64.tar.gz ($VERSION)"
 cat release/SHA256SUMS-linux.txt

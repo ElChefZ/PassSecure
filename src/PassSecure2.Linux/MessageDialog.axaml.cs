@@ -1,3 +1,4 @@
+using PassSecure2.Core.Localization;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
@@ -39,16 +40,16 @@ public partial class MessageDialog : Window, IDialogResult
     private void Ok_Click(object? sender, RoutedEventArgs e) { Result = true; Close(); }
     private void Cancel_Click(object? sender, RoutedEventArgs e) { Result = false; Close(); }
 
-    public static Task Info(Window? owner, string message, string title = "Pronto") =>
-        Dialogs.ShowAsync(new MessageDialog(DialogKind.Info, title, message, "OK", null), owner);
+    public static Task Info(Window? owner, string message, string? title = null) =>
+        Dialogs.ShowAsync(new MessageDialog(DialogKind.Info, title ?? L.T("Pronto"), message, "OK", null), owner);
 
-    public static Task Warn(Window? owner, string message, string title = "Atenção") =>
-        Dialogs.ShowAsync(new MessageDialog(DialogKind.Warning, title, message, "Entendi", null), owner);
+    public static Task Warn(Window? owner, string message, string? title = null) =>
+        Dialogs.ShowAsync(new MessageDialog(DialogKind.Warning, title ?? L.T("Atenção"), message, L.T("Entendi"), null), owner);
 
-    public static Task Error(Window? owner, string message, string title = "Não foi possível continuar") =>
-        Dialogs.ShowAsync(new MessageDialog(DialogKind.Error, title, message, "OK", null), owner);
+    public static Task Error(Window? owner, string message, string? title = null) =>
+        Dialogs.ShowAsync(new MessageDialog(DialogKind.Error, title ?? L.T("Não foi possível continuar"), message, "OK", null), owner);
 
     /// <returns>true se a pessoa confirmou.</returns>
-    public static Task<bool> Confirm(Window? owner, string title, string message, string confirmText = "Continuar", bool danger = false) =>
-        Dialogs.ShowAsync(new MessageDialog(danger ? DialogKind.Danger : DialogKind.Warning, title, message, confirmText, "Cancelar"), owner);
+    public static Task<bool> Confirm(Window? owner, string title, string message, string? confirmText = null, bool danger = false) =>
+        Dialogs.ShowAsync(new MessageDialog(danger ? DialogKind.Danger : DialogKind.Warning, title, message, confirmText ?? L.T("Continuar"), L.T("Cancelar")), owner);
 }

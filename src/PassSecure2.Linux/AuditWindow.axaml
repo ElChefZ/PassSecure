@@ -1,21 +1,22 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:PassSecure2.Linux"
         xmlns:local="using:PassSecure2.Linux"
         x:Class="PassSecure2.Linux.AuditWindow"
-        Title="Auditoria" Width="860" Height="500"
+        Title="{l:T 'Auditoria'}" Width="860" Height="500"
         WindowStartupLocation="CenterOwner" Icon="/Assets/passsecure.png">
     <DockPanel Margin="24,20,24,20">
-        <TextBlock DockPanel.Dock="Top" Text="Auditoria" Classes="title"/>
+        <TextBlock DockPanel.Dock="Top" Text="{l:T 'Auditoria'}" Classes="title"/>
         <TextBlock x:Name="StatusText" DockPanel.Dock="Top" Classes="body" Margin="0,3,0,14"/>
-        <Button DockPanel.Dock="Bottom" Content="Fechar" IsCancel="True" HorizontalAlignment="Right" Margin="0,14,0,0" Click="Close_Click"/>
+        <Button DockPanel.Dock="Bottom" Content="{l:T 'Fechar'}" IsCancel="True" HorizontalAlignment="Right" Margin="0,14,0,0" Click="Close_Click"/>
         <Border Classes="card" Padding="0">
             <DockPanel>
                 <Grid DockPanel.Dock="Top" ColumnDefinitions="50,150,190,*,*" Margin="12,9">
                     <TextBlock Grid.Column="0" Text="#" Classes="label"/>
-                    <TextBlock Grid.Column="1" Text="Quando" Classes="label"/>
-                    <TextBlock Grid.Column="2" Text="Evento" Classes="label"/>
-                    <TextBlock Grid.Column="3" Text="Pasta" Classes="label"/>
-                    <TextBlock Grid.Column="4" Text="Detalhes" Classes="label"/>
+                    <TextBlock Grid.Column="1" Text="{l:T 'Quando'}" Classes="label"/>
+                    <TextBlock Grid.Column="2" Text="{l:T 'Evento'}" Classes="label"/>
+                    <TextBlock Grid.Column="3" Text="{l:T 'Pasta'}" Classes="label"/>
+                    <TextBlock Grid.Column="4" Text="{l:T 'Detalhes'}" Classes="label"/>
                 </Grid>
                 <ListBox x:Name="Rows" Background="Transparent">
                     <ListBox.ItemTemplate>

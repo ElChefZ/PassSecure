@@ -1,3 +1,4 @@
+using PassSecure2.Core.Localization;
 namespace PassSecure2.Linux;
 
 /// <summary>
@@ -23,11 +24,11 @@ internal static class AutoStart
     /// <exception cref="IOException">Arquivo do Omarchy ausente ou sem permissão.</exception>
     public static void Set(bool enabled)
     {
-        if (!File.Exists(FilePath)) throw new IOException("Não achei ~/.config/hypr/autostart.lua (é uma instalação do Omarchy?).");
+        if (!File.Exists(FilePath)) throw new IOException(L.T("Não achei ~/.config/hypr/autostart.lua (é uma instalação do Omarchy?)."));
         var lines = File.ReadAllLines(FilePath).Where(l => !l.Contains(Marker, StringComparison.Ordinal)).ToList();
         if (enabled)
         {
-            var exe = Environment.ProcessPath ?? throw new IOException("Caminho do programa desconhecido.");
+            var exe = Environment.ProcessPath ?? throw new IOException(L.T("Caminho do programa desconhecido."));
             var luaString = exe.Replace("\\", "\\\\").Replace("\"", "\\\"");
             lines.Add($"o.launch_on_start(o.shell_quote(\"{luaString}\") .. \" --tray\") {Marker}");
         }

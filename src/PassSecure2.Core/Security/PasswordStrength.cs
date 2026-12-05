@@ -1,3 +1,4 @@
+using PassSecure2.Core.Localization;
 namespace PassSecure2.Core.Security;
 
 /// <summary>
@@ -34,20 +35,20 @@ public static class PasswordStrength
         if (LooksLikeDate(password, digits, out int dateDigits))
         {
             bits -= Math.Max(0, dateDigits * 3.32 - DateBits);
-            warnings.Add("Os números parecem uma data (aniversário, ano). É o primeiro palpite de quem conhece você.");
+            warnings.Add(L.T("Os números parecem uma data (aniversário, ano). É o primeiro palpite de quem conhece você."));
         }
         if (HasRepeatedBlock(digits))
         {
             bits -= 8;
-            warnings.Add("Os números repetem um padrão (121212, 123123). Use números sem relação.");
+            warnings.Add(L.T("Os números repetem um padrão (121212, 123123). Use números sem relação."));
         }
         bits = Math.Max(0, bits);
         var level = bits switch { < 50 => Level.Fraca, < 70 => Level.Razoavel, < 90 => Level.Forte, _ => Level.MuitoForte };
         if (level == Level.Fraca)
-            warnings.Add("Evite nomes e palavras ligadas a você. Uma senha mais longa, com maiúsculas ou símbolos, fica mais forte.");
+            warnings.Add(L.T("Evite nomes e palavras ligadas a você. Uma senha mais longa, com maiúsculas ou símbolos, fica mais forte."));
         var label = level switch
         {
-            Level.Fraca => "Fraca", Level.Razoavel => "Razoável", Level.Forte => "Forte", _ => "Muito forte"
+            Level.Fraca => L.T("Fraca"), Level.Razoavel => L.T("Razoável"), Level.Forte => L.T("Forte"), _ => L.T("Muito forte")
         };
         return new Result(level, label, bits, warnings);
     }

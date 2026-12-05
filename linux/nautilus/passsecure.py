@@ -1,6 +1,7 @@
 # PassSecure: itens no menu de botão direito do Nautilus para pastas protegidas.
 # Instalado pelo install.sh em ~/.local/share/nautilus-python/extensions/ (precisa do nautilus-python,
 # que já vem no Omarchy). Só chama o app com a pasta; não lê nem guarda nada.
+import json
 import os
 import subprocess
 import threading
@@ -8,6 +9,24 @@ import threading
 from gi.repository import GObject, Nautilus
 
 APP = "@BIN@"
+
+# Textos do menu no idioma escolhido no app (~/.local/share/PassSecure2/settings.json); padrão: inglês.
+LABELS = {
+    "en": ("PassSecure: open with password", "PassSecure: lock now"),
+    "pt": ("PassSecure: abrir com senha", "PassSecure: trancar agora"),
+    "es": ("PassSecure: abrir con contraseña", "PassSecure: bloquear ahora"),
+}
+
+
+def _labels():
+    path = os.path.join(os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share"),
+                        "PassSecure2", "settings.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            lang = json.load(f).get("Language", "en")
+    except (OSError, ValueError, AttributeError):
+        lang = "en"
+    return LABELS.get(lang, LABELS["en"])
 
 
 def _path(file_info):
@@ -31,9 +50,10 @@ class PassSecureMenu(GObject.GObject, Nautilus.MenuProvider):
     def _items(self, path, suffix):
         if not _is_protected(path):
             return []
-        open_item = Nautilus.MenuItem(name="PassSecure::open_" + suffix, label="PassSecure: abrir com senha")
+        open_label, lock_label = _labels()
+        open_item = Nautilus.MenuItem(name="PassSecure::open_" + suffix, label=open_label)
         open_item.connect("activate", lambda *_: _run("--open", path))
-        lock_item = Nautilus.MenuItem(name="PassSecure::lock_" + suffix, label="PassSecure: trancar agora")
+        lock_item = Nautilus.MenuItem(name="PassSecure::lock_" + suffix, label=lock_label)
         lock_item.connect("activate", lambda *_: _run("--lock", path))
         return [open_item, lock_item]
 

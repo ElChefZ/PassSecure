@@ -1,3 +1,4 @@
+using PassSecure2.Core.Localization;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Platform;
@@ -37,7 +38,6 @@ public sealed class TrayController : IDisposable
     private readonly Action _showMainWindow;
     private readonly Func<Task> _exit;
     private readonly TrayIcon _icon;
-    private readonly NativeMenuItem _autoStartItem;
     private readonly DispatcherTimer _timer;
     private readonly SessionGuard _guard;
     private readonly Dictionary<string, Session> _open = new(StringComparer.Ordinal);
@@ -66,66 +66,15 @@ public sealed class TrayController : IDisposable
             _settings.Save();
         }
 
-        _autoStartItem = new NativeMenuItem("Iniciar com o sistema")
-        {
-            ToggleType = NativeMenuItemToggleType.CheckBox,
-            IsChecked = AutoStart.IsEnabled,
-        };
-        _autoStartItem.Click += (_, _) =>
-        {
-            try { AutoStart.Set(!AutoStart.IsEnabled); }
-            catch (Exception ex) { Notifier.Show("Não foi possível alterar: " + ex.Message, true); }
-            _autoStartItem.IsChecked = AutoStart.IsEnabled;
-        };
-
-        var forceItem = new NativeMenuItem("Ao trancar, fechar programas que usam os arquivos")
-        {
-            ToggleType = NativeMenuItemToggleType.CheckBox,
-            IsChecked = _settings.ForceCloseOnLock,
-        };
-        forceItem.Click += (_, _) =>
-        {
-            _settings.ForceCloseOnLock = !_settings.ForceCloseOnLock;
-            forceItem.IsChecked = _settings.ForceCloseOnLock;
-            _settings.Save();
-        };
-        var titleItem = new NativeMenuItem("Fechar também pelo título da janela (menos preciso)")
-        {
-            ToggleType = NativeMenuItemToggleType.CheckBox,
-            IsChecked = _settings.CloseByWindowTitle,
-        };
-        titleItem.Click += (_, _) =>
-        {
-            _settings.CloseByWindowTitle = !_settings.CloseByWindowTitle;
-            titleItem.IsChecked = _settings.CloseByWindowTitle;
-            _settings.Save();
-        };
-
-        var openItem = new NativeMenuItem("Abrir o PassSecure");
-        openItem.Click += (_, _) => _showMainWindow();
-        var lockItem = new NativeMenuItem("Trancar todas as pastas agora");
-        lockItem.Click += (_, _) => LockAllNow();
-        var exitItem = new NativeMenuItem("Sair");
-        exitItem.Click += async (_, _) => await ExitAsync();
-
-        var menu = new NativeMenu();
-        menu.Items.Add(openItem);
-        menu.Items.Add(lockItem);
-        menu.Items.Add(new NativeMenuItemSeparator());
-        menu.Items.Add(forceItem);
-        menu.Items.Add(titleItem);
-        menu.Items.Add(_autoStartItem);
-        menu.Items.Add(new NativeMenuItemSeparator());
-        menu.Items.Add(exitItem);
-
         _icon = new TrayIcon
         {
             Icon = new WindowIcon(AssetLoader.Open(new Uri("avares://PassSecure/Assets/passsecure.png"))),
-            ToolTipText = "PassSecure - vigiando as pastas protegidas",
-            Menu = menu,
+            ToolTipText = L.T("PassSecure - vigiando as pastas protegidas"),
+            Menu = BuildMenu(),
             IsVisible = true,
         };
         _icon.Clicked += (_, _) => _showMainWindow();
+        L.Changed += OnLanguageChanged;
         if (Application.Current != null) TrayIcon.SetIcons(Application.Current, new TrayIcons { _icon });
 
         _timer = new DispatcherTimer { Interval = PollInterval };
@@ -198,7 +147,7 @@ public sealed class TrayController : IDisposable
             if (!snapshot.Known && !_unknownWarned)
             {
                 _unknownWarned = true;
-                Notifier.Show("Não consegui ver as janelas do Nautilus. Abra e tranque as pastas pelo ícone do PassSecure na bandeja.", true);
+                Notifier.Show(L.T("Não consegui ver as janelas do Nautilus. Abra e tranque as pastas pelo ícone do PassSecure na bandeja."), true);
             }
 
             foreach (var folder in folders)
@@ -256,10 +205,8 @@ public sealed class TrayController : IDisposable
             StateChanged?.Invoke();
             if (dialog.Unverified > 0)
                 await MessageDialog.Warn(owner,
-                    $"{dialog.Unverified} arquivo(s) desta pasta não foram trancados por um aparelho seu. " +
-                    $"Eles foram separados na subpasta \"{FolderProtectionService.QuarantineFolder}\".\n\n" +
-                    "Se você não reconhece esses arquivos, não abra: alguém com acesso à pasta pode tê-los colocado ali.",
-                    "Arquivos de origem não confirmada");
+                    L.F("{0} arquivo(s) desta pasta não foram trancados por um aparelho seu. Eles foram separados na subpasta \"{1}\".\n\nSe você não reconhece esses arquivos, não abra: alguém com acesso à pasta pode tê-los colocado ali.", dialog.Unverified, FolderProtectionService.QuarantineFolder),
+                    L.T("Arquivos de origem não confirmada"));
             return true;
         }
         catch (Exception ex) { Notifier.Show(ex.Message, true); return false; }
@@ -307,22 +254,22 @@ public sealed class TrayController : IDisposable
             if (!result.CanSeal)
             {
                 if (_warned.Add(folder))
-                    Notifier.Show($"Há arquivos sem proteção em \"{name}\". Abra a pasta uma vez com a senha para ativar a proteção automática.", true);
+                    Notifier.Show(L.F("Há arquivos sem proteção em \"{0}\". Abra a pasta uma vez com a senha para ativar a proteção automática.", name), true);
                 return;
             }
             changed |= result.Result.Sealed > 0;
             if (result.Result.Sealed > 0)
                 Notifier.Show(closing
-                    ? $"Pasta \"{name}\" trancada: {result.Result.Sealed} arquivo(s) protegido(s)."
-                    : $"{result.Result.Sealed} arquivo(s) novo(s) protegido(s) em \"{name}\".");
+                    ? L.F("Pasta \"{0}\" trancada: {1} arquivo(s) protegido(s).", name, result.Result.Sealed)
+                    : L.F("{0} arquivo(s) novo(s) protegido(s) em \"{1}\".", result.Result.Sealed, name));
             if (result.Closed.Count > 0)
-                Notifier.Show($"Programa(s) fechado(s) para trancar a pasta: {string.Join(", ", result.Closed.Distinct())}.", true);
+                Notifier.Show(L.F("Programa(s) fechado(s) para trancar a pasta: {0}.", string.Join(", ", result.Closed.Distinct())), true);
             if (closing && result.Result.Pending > 0)
-                Notifier.Show($"{result.Result.Pending} arquivo(s) ainda em uso. Serão protegidos assim que forem liberados.", true);
+                Notifier.Show(L.F("{0} arquivo(s) ainda em uso. Serão protegidos assim que forem liberados.", result.Result.Pending), true);
         }
         catch (Exception ex)
         {
-            if (_warned.Add(folder)) Notifier.Show($"Não foi possível trancar \"{Path.GetFileName(folder)}\": {ex.Message}", true);
+            if (_warned.Add(folder)) Notifier.Show(L.F("Não foi possível trancar \"{0}\": {1}", Path.GetFileName(folder), ex.Message), true);
         }
         finally
         {
@@ -368,8 +315,90 @@ public sealed class TrayController : IDisposable
         if (!final) StateChanged?.Invoke();
     }
 
+    /// <summary>Menu da bandeja no idioma atual (refeito quando o idioma muda).</summary>
+    private NativeMenu BuildMenu()
+    {
+        var autoStartItem = new NativeMenuItem(L.T("Iniciar com o sistema"))
+        {
+            ToggleType = NativeMenuItemToggleType.CheckBox,
+            IsChecked = AutoStart.IsEnabled,
+        };
+        autoStartItem.Click += (_, _) =>
+        {
+            try { AutoStart.Set(!AutoStart.IsEnabled); }
+            catch (Exception ex) { Notifier.Show(L.T("Não foi possível alterar: ") + ex.Message, true); }
+            autoStartItem.IsChecked = AutoStart.IsEnabled;
+        };
+
+        var forceItem = new NativeMenuItem(L.T("Ao trancar, fechar programas que usam os arquivos"))
+        {
+            ToggleType = NativeMenuItemToggleType.CheckBox,
+            IsChecked = _settings.ForceCloseOnLock,
+        };
+        forceItem.Click += (_, _) =>
+        {
+            _settings.ForceCloseOnLock = !_settings.ForceCloseOnLock;
+            forceItem.IsChecked = _settings.ForceCloseOnLock;
+            _settings.Save();
+        };
+        var titleItem = new NativeMenuItem(L.T("Fechar também pelo título da janela (menos preciso)"))
+        {
+            ToggleType = NativeMenuItemToggleType.CheckBox,
+            IsChecked = _settings.CloseByWindowTitle,
+        };
+        titleItem.Click += (_, _) =>
+        {
+            _settings.CloseByWindowTitle = !_settings.CloseByWindowTitle;
+            titleItem.IsChecked = _settings.CloseByWindowTitle;
+            _settings.Save();
+        };
+
+        var languageMenu = new NativeMenu();
+        foreach (var (code, name) in L.Languages)
+        {
+            var item = new NativeMenuItem(name) { ToggleType = NativeMenuItemToggleType.Radio, IsChecked = code == L.Current };
+            item.Click += (_, _) => SetLanguage(code);
+            languageMenu.Items.Add(item);
+        }
+        var languageItem = new NativeMenuItem(L.T("Idioma")) { Menu = languageMenu };
+
+        var openItem = new NativeMenuItem(L.T("Abrir o PassSecure"));
+        openItem.Click += (_, _) => _showMainWindow();
+        var lockItem = new NativeMenuItem(L.T("Trancar todas as pastas agora"));
+        lockItem.Click += (_, _) => LockAllNow();
+        var exitItem = new NativeMenuItem(L.T("Sair"));
+        exitItem.Click += async (_, _) => await ExitAsync();
+
+        var menu = new NativeMenu();
+        menu.Items.Add(openItem);
+        menu.Items.Add(lockItem);
+        menu.Items.Add(new NativeMenuItemSeparator());
+        menu.Items.Add(forceItem);
+        menu.Items.Add(titleItem);
+        menu.Items.Add(autoStartItem);
+        menu.Items.Add(languageItem);
+        menu.Items.Add(new NativeMenuItemSeparator());
+        menu.Items.Add(exitItem);
+        return menu;
+    }
+
+    /// <summary>Troca o idioma do app e guarda a escolha.</summary>
+    public void SetLanguage(string code)
+    {
+        _settings.Language = L.Normalize(code);
+        _settings.Save();
+        L.Set(_settings.Language);
+    }
+
+    private void OnLanguageChanged()
+    {
+        _icon.Menu = BuildMenu();
+        _icon.ToolTipText = L.T("PassSecure - vigiando as pastas protegidas");
+    }
+
     public void Dispose()
     {
+        L.Changed -= OnLanguageChanged;
         _timer.Stop();
         _guard.Dispose();
         _icon.IsVisible = false;

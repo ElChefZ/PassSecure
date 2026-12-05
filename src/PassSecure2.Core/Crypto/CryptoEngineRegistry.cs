@@ -1,3 +1,4 @@
+using PassSecure2.Core.Localization;
 namespace PassSecure2.Core.Crypto;
 
 /// <summary>Motores de criptografia disponíveis. O primeiro é usado em pastas novas.</summary>
@@ -14,5 +15,5 @@ public static class CryptoEngineRegistry
 
     public static ICryptoEngine Get(string id) =>
         Engines.FirstOrDefault(e => e.Id == id)
-        ?? throw new InvalidOperationException($"Motor de criptografia '{id}' não está registrado.");
+        ?? throw new InvalidOperationException(L.F("Motor de criptografia '{0}' não está registrado.", id));
 }

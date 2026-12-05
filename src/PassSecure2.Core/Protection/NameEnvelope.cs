@@ -1,3 +1,4 @@
+using PassSecure2.Core.Localization;
 using System.Buffers.Binary;
 using System.Text;
 
@@ -19,7 +20,7 @@ internal static class NameEnvelope
     {
         var path = Encoding.UTF8.GetBytes(relativePath.Replace(Path.DirectorySeparatorChar, '/'));
         if (path.Length == 0 || path.Length > MaxPathBytes)
-            throw new InvalidDataException("Caminho de arquivo vazio ou longo demais.");
+            throw new InvalidDataException(L.T("Caminho de arquivo vazio ou longo demais."));
         var header = new byte[FixedSize + path.Length];
         Magic.CopyTo(header);
         BinaryPrimitives.WriteInt64BigEndian(header.AsSpan(4), lastWriteUtc.Ticks);
@@ -115,7 +116,7 @@ internal sealed class EnvelopeSink : Stream
         if (data.Length > 0) _content.Write(data);
     }
 
-    private static InvalidDataException Invalid() => new("Arquivo protegido sem o cabeçalho de nome (corrompido).");
+    private static InvalidDataException Invalid() => new(L.T("Arquivo protegido sem o cabeçalho de nome (corrompido)."));
 
     public override bool CanRead => false;
     public override bool CanSeek => false;

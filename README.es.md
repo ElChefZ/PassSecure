@@ -17,8 +17,12 @@
 **100% gratuito y de código abierto.** Sin anuncios, sin cuenta, sin suscripción, sin versión de pago. Funciona totalmente sin conexión y no envía nada a ningún sitio.
 
 <p align="center">
-<img src="assets/screenshots/01-tela-inicial.png" alt="Ventana principal de PassSecure" width="420">
-<img src="assets/screenshots/02-senha-muito-forte.png" alt="Creando la contraseña con el medidor de fuerza" width="420">
+<img src="assets/screenshots/demo.gif" alt="Medidor de fuerza de PassSecure pasando de Weak a Very strong al escribir" width="560">
+</p>
+
+<p align="center">
+<img src="assets/screenshots/01-main-window.png" alt="Ventana principal de PassSecure" width="420">
+<img src="assets/screenshots/02-strength-meter.png" alt="Creando la contraseña con el medidor de fuerza" width="420">
 </p>
 
 ## Qué hace
@@ -31,6 +35,7 @@ Elige una carpeta y crea una contraseña. PassSecure cifra todos los archivos qu
 - **Apagar, suspender o reiniciar** con la carpeta abierta la bloquea antes.
 - **Los programas que usan un archivo** (un documento abierto, por ejemplo) reciben una petición para cerrarse, para que el archivo pueda bloquearse. Lo que no se guardó en ellos se pierde; esta opción se puede desactivar.
 - **12 palabras de recuperación** abren la carpeta si olvidas la contraseña. Se muestran una sola vez.
+- **English, Português y Español**: elige el idioma en la app (inglés por defecto).
 
 Quien copie la carpeta, o arranque tu PC desde un USB, solo ve archivos con nombres aleatorios y contenido ilegible.
 

@@ -1,3 +1,4 @@
+using PassSecure2.Core.Localization;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
@@ -58,7 +59,7 @@ public partial class UnlockWindow : Window, IDialogResult
         {
             if (!PhraseBox.IsComplete)
             {
-                ShowMessage("Preencha as 12 palavras de recuperação, na ordem (pastas antigas: as 7 primeiras).", true);
+                ShowMessage(L.T("Preencha as 12 palavras de recuperação, na ordem (pastas antigas: as 7 primeiras)."), true);
                 PhraseBox.FocusFirst();
                 return;
             }
@@ -66,14 +67,14 @@ public partial class UnlockWindow : Window, IDialogResult
         }
         else
         {
-            if (string.IsNullOrEmpty(PasswordBox.Text)) { ShowMessage("Digite a senha.", true); return; }
+            if (string.IsNullOrEmpty(PasswordBox.Text)) { ShowMessage(L.T("Digite a senha."), true); return; }
             request = UnlockRequest.WithPassword(PasswordBox.Text);
         }
 
         SetBusy(true);
-        ShowMessage("Abrindo a pasta...", false);
+        ShowMessage(L.T("Abrindo a pasta..."), false);
         var progress = new Progress<ProtectionProgress>(p =>
-            ShowMessage(p.Total == 0 ? "Abrindo a pasta..." : $"Abrindo arquivos... {p.Done}/{p.Total}", false));
+            ShowMessage(p.Total == 0 ? L.T("Abrindo a pasta...") : L.F("Abrindo arquivos... {0}/{1}", p.Done, p.Total), false));
 
         string? error = null;
         await Busy.Gate.WaitAsync();

@@ -1,8 +1,9 @@
 <Window x:Class="PassSecure2.App.UnlockWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:PassSecure2.App"
         xmlns:local="clr-namespace:PassSecure2.App"
-        Title="PassSecure - pasta protegida" Width="560" SizeToContent="Height" ResizeMode="NoResize"
+        Title="{l:T 'PassSecure - pasta protegida'}" Width="560" SizeToContent="Height" ResizeMode="NoResize"
         WindowStartupLocation="CenterScreen" Topmost="True" Style="{StaticResource AppWindow}" Icon="/Assets/passsecure.ico">
     <StackPanel Margin="24,22,24,22">
         <DockPanel Margin="0,0,0,16">
@@ -12,22 +13,22 @@
                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
             <StackPanel VerticalAlignment="Center">
-                <TextBlock Text="Esta pasta está trancada" Style="{StaticResource Title}"/>
+                <TextBlock Text="{l:T 'Esta pasta está trancada'}" Style="{StaticResource Title}"/>
                 <TextBlock x:Name="FolderText" Style="{StaticResource Hint}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Margin="0,3,0,0"/>
             </StackPanel>
         </DockPanel>
         <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
-            <RadioButton x:Name="UsePassword" Content="Senha" IsChecked="True" Margin="0,0,8,0" Checked="Method_Changed"/>
-            <RadioButton x:Name="UsePhrase" Content="Palavras de recuperação" Checked="Method_Changed"/>
+            <RadioButton x:Name="UsePassword" Content="{l:T 'Senha'}" IsChecked="True" Margin="0,0,8,0" Checked="Method_Changed"/>
+            <RadioButton x:Name="UsePhrase" Content="{l:T 'Palavras de recuperação'}" Checked="Method_Changed"/>
         </StackPanel>
         <PasswordBox x:Name="PasswordBox" MaxLength="64" Margin="0,0,0,10"/>
         <local:PhraseInput x:Name="PhraseBox" Visibility="Collapsed" Margin="0,0,0,2"/>
         <TextBlock x:Name="MessageText" Foreground="Gray" TextWrapping="Wrap" Margin="0,0,0,16"
-                   Text="Digite a senha para abrir. Ao fechar a janela da pasta, tudo é trancado de novo."/>
+                   Text="{l:T 'Digite a senha para abrir. Ao fechar a janela da pasta, tudo é trancado de novo.'}"/>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-            <Button x:Name="CancelButton" Content="Cancelar" IsCancel="True"/>
+            <Button x:Name="CancelButton" Content="{l:T 'Cancelar'}" IsCancel="True"/>
             <Button x:Name="OkButton" Style="{StaticResource PrimaryButton}" Tag="{StaticResource IconLockOpen}"
-                    Content="Abrir" IsDefault="True" Click="Ok_Click" Margin="0"/>
+                    Content="{l:T 'Abrir'}" IsDefault="True" Click="Ok_Click" Margin="0"/>
         </StackPanel>
     </StackPanel>
 </Window>

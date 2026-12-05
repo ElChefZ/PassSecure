@@ -1,3 +1,4 @@
+using PassSecure2.Core.Localization;
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
@@ -35,7 +36,7 @@ public partial class PhraseInput : UserControl
             };
             label.Classes.Add("label");
             var box = new TextBox { Tag = i, MaxLength = 32, Padding = new Thickness(8, 7, 8, 7) };
-            AutomationProperties.SetName(box, $"Palavra {i + 1} de {WordCount}");
+            AutomationProperties.SetName(box, L.F("Palavra {0} de {1}", i + 1, WordCount));
             box.AddHandler(KeyDownEvent, Box_KeyDown, Avalonia.Interactivity.RoutingStrategies.Tunnel);
             box.PropertyChanged += Box_PropertyChanged;
 

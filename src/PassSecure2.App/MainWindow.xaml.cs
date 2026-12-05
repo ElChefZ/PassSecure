@@ -1,3 +1,4 @@
+using PassSecure2.Core.Localization;
 using System.IO;
 using System.Windows;
 using System.Windows.Media;
@@ -21,8 +22,9 @@ public partial class MainWindow : Window
         _audit = audit;
         _registry = registry;
         InitializeComponent();
+        FillLanguages();
         Meter.Attach(PasswordBox);
-        IdentityText.Text = $"Este aparelho: {_service.Identity.Name}";
+        IdentityText.Text = L.F("Este aparelho: {0}", L.DeviceName(_service.Identity.Name));
         RefreshState();
     }
 
@@ -45,11 +47,39 @@ public partial class MainWindow : Window
 
     private string Folder => FolderBox.Text;
 
+    /// <summary>Pasta mostrada na tela (usada para reabrir a janela no novo idioma sem perder a escolha).</summary>
+    public string SelectedFolder
+    {
+        get => FolderBox.Text;
+        set { FolderBox.Text = value; RefreshState(); }
+    }
+
+    /// <summary>Para de ouvir a bandeja (a janela vai ser trocada por outra no novo idioma).</summary>
+    public void Detach()
+    {
+        if (_tray != null) _tray.StateChanged -= RefreshFromOutside;
+    }
+
+    private bool _languageReady;
+
+    private void FillLanguages()
+    {
+        foreach (var (_, name) in Core.Localization.L.Languages) LanguageBox.Items.Add(name);
+        LanguageBox.SelectedIndex = Math.Max(0, Core.Localization.L.Languages.ToList().FindIndex(l => l.Code == Core.Localization.L.Current));
+        _languageReady = true;
+    }
+
+    private void Language_Changed(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+    {
+        if (!_languageReady || LanguageBox.SelectedIndex < 0) return;
+        _tray?.SetLanguage(Core.Localization.L.Languages[LanguageBox.SelectedIndex].Code);
+    }
+
     // ───────────── Estado da tela ─────────────
 
     private void Browse_Click(object sender, RoutedEventArgs e)
     {
-        var dialog = new OpenFolderDialog { Title = "Escolha a pasta" };
+        var dialog = new OpenFolderDialog { Title = L.T("Escolha a pasta") };
         if (dialog.ShowDialog(this) == true)
         {
             FolderBox.Text = dialog.FolderName;
@@ -79,10 +109,10 @@ public partial class MainWindow : Window
         bool isOpen = isProtected && _tray?.IsOpen(Folder) == true;
 
         string kind = exists ? "Unprotected" : "None";
-        string title = exists ? "Pasta sem proteção" : "Escolha uma pasta";
+        string title = exists ? L.T("Pasta sem proteção") : L.T("Escolha uma pasta");
         string detail = exists
-            ? "Crie uma senha abaixo e clique em Proteger pasta."
-            : "Selecione a pasta que você quer proteger com senha.";
+            ? L.T("Crie uma senha abaixo e clique em Proteger pasta.")
+            : L.T("Selecione a pasta que você quer proteger com senha.");
 
         if (isProtected)
         {
@@ -92,29 +122,29 @@ public partial class MainWindow : Window
                 if (isOpen)
                 {
                     kind = "Open";
-                    title = "Pasta aberta";
-                    detail = "Os arquivos estão liberados para uso. Ao fechar a janela da pasta, tudo é trancado de novo sozinho.";
+                    title = L.T("Pasta aberta");
+                    detail = L.T("Os arquivos estão liberados para uso. Ao fechar a janela da pasta, tudo é trancado de novo sozinho.");
                 }
                 else
                 {
                     kind = "Locked";
-                    title = "Pasta trancada";
-                    var lines = new List<string> { "Os arquivos estão criptografados. Abrir a pasta pede a senha." };
+                    title = L.T("Pasta trancada");
+                    var lines = new List<string> { L.T("Os arquivos estão criptografados. Abrir a pasta pede a senha.") };
                     if (!info.SignedByThisDevice)
-                        lines.Add($"Os dados de controle foram gravados por outro aparelho ({info.SignerName ?? "desconhecido"}). Se a pasta não veio de outro PC seu, alguém pode ter mexido nela.");
-                    if (info.Recipients.Count > 0) lines.Add($"Compartilhada com {info.Recipients.Count} pessoa(s).");
-                    if (info.RotationPending) lines.Add("Troca de chave incompleta: clique em Trocar chave de novo.");
-                    if (!info.NamesHidden) lines.Add("Formato antigo, com os nomes dos arquivos visíveis. Para esconder, remova a proteção e proteja de novo.");
-                    if (!info.CanAutoProtect) lines.Add("Proteção automática desligada: abra a pasta uma vez com a senha para ativar.");
+                        lines.Add(L.F("Os dados de controle foram gravados por outro aparelho ({0}). Se a pasta não veio de outro PC seu, alguém pode ter mexido nela.", info.SignerName ?? L.T("desconhecido")));
+                    if (info.Recipients.Count > 0) lines.Add(L.F("Compartilhada com {0} pessoa(s).", info.Recipients.Count));
+                    if (info.RotationPending) lines.Add(L.T("Troca de chave incompleta: clique em Trocar chave de novo."));
+                    if (!info.NamesHidden) lines.Add(L.T("Formato antigo, com os nomes dos arquivos visíveis. Para esconder, remova a proteção e proteja de novo."));
+                    if (!info.CanAutoProtect) lines.Add(L.T("Proteção automática desligada: abra a pasta uma vez com a senha para ativar."));
 
                     newFiles = _service.CountUnprotectedFiles(Folder);
                     if (newFiles > 0)
                     {
-                        if (info.CanAutoProtect) lines.Add($"{newFiles} arquivo(s) novo(s) serão protegidos em alguns segundos.");
+                        if (info.CanAutoProtect) lines.Add(L.F("{0} arquivo(s) novo(s) serão protegidos em alguns segundos.", newFiles));
                         else
                         {
                             kind = "Warning";
-                            lines.Add($"{newFiles} arquivo(s) novo(s) SEM proteção. Clique em Proteger arquivos novos.");
+                            lines.Add(L.F("{0} arquivo(s) novo(s) SEM proteção. Clique em Proteger arquivos novos.", newFiles));
                         }
                     }
                     detail = string.Join("\n", lines);
@@ -123,7 +153,7 @@ public partial class MainWindow : Window
             catch (Exception ex)
             {
                 kind = "Error";
-                title = "Atenção";
+                title = L.T("Atenção");
                 detail = ex.Message;
             }
         }
@@ -170,10 +200,10 @@ public partial class MainWindow : Window
         if (UseIdentity.IsChecked == true && UseIdentity.Visibility == Visibility.Visible) return UnlockRequest.WithIdentity();
         if (UsePhrase.IsChecked == true)
         {
-            if (!PhraseBox.IsComplete) { ShowError("Preencha as 12 palavras de recuperação, na ordem (pastas antigas: as 7 primeiras)."); return null; }
+            if (!PhraseBox.IsComplete) { ShowError(L.T("Preencha as 12 palavras de recuperação, na ordem (pastas antigas: as 7 primeiras).")); return null; }
             return UnlockRequest.WithPhrase(PhraseBox.Text);
         }
-        if (string.IsNullOrEmpty(PasswordBox.Password)) { ShowError("Digite a senha."); return null; }
+        if (string.IsNullOrEmpty(PasswordBox.Password)) { ShowError(L.T("Digite a senha.")); return null; }
         return UnlockRequest.WithPassword(PasswordBox.Password);
     }
 
@@ -185,13 +215,9 @@ public partial class MainWindow : Window
         if (error != null) { ShowError(error); return; }
         if (!StrengthMeter.ConfirmIfPredictable(this, PasswordBox.Password)) return;
 
-        if (!Confirm("Proteger esta pasta?",
-                     "Todos os arquivos serão criptografados e os nomes ficarão escondidos " +
-                     "(cada arquivo vira um nome aleatório; nomes e subpastas voltam ao abrir).\n\n" +
-                     "Depois disso a pasta pede a senha ao ser aberta, tranca sozinha ao fechar e protege o que for colocado nela, " +
-                     "enquanto o PassSecure estiver rodando na bandeja.\n\n" +
-                     "Em seguida você verá 12 palavras de recuperação. Sem a senha e sem as palavras, NÃO há como recuperar os arquivos.",
-                     "Proteger"))
+        if (!Confirm(L.T("Proteger esta pasta?"),
+                     L.T("Todos os arquivos serão criptografados e os nomes ficarão escondidos (cada arquivo vira um nome aleatório; nomes e subpastas voltam ao abrir).\n\nDepois disso a pasta pede a senha ao ser aberta, tranca sozinha ao fechar e protege o que for colocado nela, enquanto o PassSecure estiver rodando na bandeja.\n\nEm seguida você verá 12 palavras de recuperação. Sem a senha e sem as palavras, NÃO há como recuperar os arquivos."),
+                     L.T("Proteger")))
             return;
 
         var folder = Folder;
@@ -219,16 +245,16 @@ public partial class MainWindow : Window
     {
         var unlock = CurrentUnlock();
         if (unlock == null) return;
-        if (!Confirm("Remover a proteção de vez?",
-                     "Todos os arquivos voltam ao normal e a pasta deixa de pedir senha.\n\nPara só usar os arquivos, prefira \"Abrir pasta...\".",
-                     "Remover proteção", danger: true))
+        if (!Confirm(L.T("Remover a proteção de vez?"),
+                     L.T("Todos os arquivos voltam ao normal e a pasta deixa de pedir senha.\n\nPara só usar os arquivos, prefira \"Abrir pasta...\"."),
+                     L.T("Remover proteção"), danger: true))
             return;
         var folder = Folder;
         if (await RunAsync(p => { _service.Unprotect(folder, unlock, p); return true; }))
         {
             if (_tray != null) _tray.Forget(folder); else _registry.Remove(folder);
             RefreshState();
-            Info("Proteção removida. A pasta voltou ao normal.");
+            Info(L.T("Proteção removida. A pasta voltou ao normal."));
         }
     }
 
@@ -247,7 +273,7 @@ public partial class MainWindow : Window
             if (unlock == null) return;
             count = await RunAsync<int?>(p => _service.ProtectNewFiles(folder, unlock, p));
         }
-        if (count != null) Info($"{count} arquivo(s) novo(s) protegido(s). A senha e as palavras continuam as mesmas.");
+        if (count != null) Info(L.F("{0} arquivo(s) novo(s) protegido(s). A senha e as palavras continuam as mesmas.", count));
     }
 
     // ───────────── Gestão de chaves ─────────────
@@ -257,7 +283,7 @@ public partial class MainWindow : Window
     {
         var unlock = CurrentUnlock();
         if (unlock == null) return;
-        var prompt = new NewPasswordWindow("Nova senha da pasta:") { Owner = this };
+        var prompt = new NewPasswordWindow(L.T("Nova senha da pasta:")) { Owner = this };
         if (prompt.ShowDialog() != true) return;
 
         var folder = Folder;
@@ -265,7 +291,7 @@ public partial class MainWindow : Window
         var words = await RunAsync(_ => _service.ChangePassword(folder, unlock, newPassword));
         if (words != null)
         {
-            Info("Senha trocada. Você vai ver as novas palavras de recuperação; as antigas não funcionam mais.");
+            Info(L.T("Senha trocada. Você vai ver as novas palavras de recuperação; as antigas não funcionam mais."));
             ShowWords(words);
         }
     }
@@ -274,16 +300,15 @@ public partial class MainWindow : Window
     {
         var unlock = CurrentUnlock();
         if (unlock == null) return;
-        if (!Confirm("Trocar a chave da pasta?",
-                     "Uma chave nova é gerada e todos os arquivos são criptografados de novo.\n\n" +
-                     "Use se você acha que alguém pode ter visto a chave. A senha continua a mesma, mas as palavras de recuperação mudam.",
-                     "Trocar chave"))
+        if (!Confirm(L.T("Trocar a chave da pasta?"),
+                     L.T("Uma chave nova é gerada e todos os arquivos são criptografados de novo.\n\nUse se você acha que alguém pode ter visto a chave. A senha continua a mesma, mas as palavras de recuperação mudam."),
+                     L.T("Trocar chave")))
             return;
 
         string? password = null;
         if (unlock.Method != UnlockMethod.Password)
         {
-            var prompt = new NewPasswordWindow("Defina a senha da pasta:") { Owner = this };
+            var prompt = new NewPasswordWindow(L.T("Defina a senha da pasta:")) { Owner = this };
             if (prompt.ShowDialog() != true) return;
             password = prompt.Password;
         }
@@ -292,7 +317,7 @@ public partial class MainWindow : Window
         var words = await RunAsync(p => _service.RotateKey(folder, unlock, password, p));
         if (words != null)
         {
-            Info("Chave da pasta trocada. Você vai ver as novas palavras de recuperação; as antigas não funcionam mais.");
+            Info(L.T("Chave da pasta trocada. Você vai ver as novas palavras de recuperação; as antigas não funcionam mais."));
             ShowWords(words);
         }
     }
@@ -307,7 +332,7 @@ public partial class MainWindow : Window
     private async Task<T?> RunAsync<T>(Func<IProgress<ProtectionProgress>, T> work)
     {
         SetBusy(true);
-        ProgressText.Text = "Gerando chaves...";
+        ProgressText.Text = L.T("Gerando chaves...");
         var progress = new Progress<ProtectionProgress>(p =>
         {
             ProgressBarCtrl.Maximum = Math.Max(1, p.Total);
@@ -350,7 +375,7 @@ public partial class MainWindow : Window
         Cursor = busy ? System.Windows.Input.Cursors.Wait : null;
     }
 
-    private bool Confirm(string title, string message, string confirmText = "Continuar", bool danger = false) =>
+    private bool Confirm(string title, string message, string? confirmText = null, bool danger = false) =>
         MessageDialog.Confirm(this, title, message, confirmText, danger);
 
     private void Info(string message) => MessageDialog.Info(this, message);

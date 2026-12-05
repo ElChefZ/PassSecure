@@ -1,3 +1,4 @@
+using PassSecure2.Core.Localization;
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
@@ -20,11 +21,11 @@ public partial class SupportWindow : Window
         try
         {
             Clipboard.SetText(address);
-            CopiedText.Text = "Endereço copiado.";
+            CopiedText.Text = L.T("Endereço copiado.");
         }
         catch (System.Runtime.InteropServices.ExternalException)
         {
-            CopiedText.Text = "Não foi possível copiar; selecione o endereço e use Ctrl+C.";
+            CopiedText.Text = L.T("Não foi possível copiar; selecione o endereço e use Ctrl+C.");
         }
         CopiedText.Visibility = Visibility.Visible;
     }

@@ -1,3 +1,4 @@
+using PassSecure2.Core.Localization;
 using System.Windows;
 using PassSecure2.Core.Security;
 
@@ -20,7 +21,7 @@ public partial class NewPasswordWindow : Window
         var error = PasswordPolicy.Validate(PasswordBox.Password, ConfirmBox.Password);
         if (error != null)
         {
-            MessageDialog.Error(this, error, "Senha fora do formato");
+            MessageDialog.Error(this, error, L.T("Senha fora do formato"));
             return;
         }
         if (!StrengthMeter.ConfirmIfPredictable(this, PasswordBox.Password)) return;

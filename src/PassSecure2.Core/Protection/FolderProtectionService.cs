@@ -1,3 +1,4 @@
+using PassSecure2.Core.Localization;
 using System.Buffers.Binary;
 using System.Collections.Concurrent;
 using System.IO.Pipelines;
@@ -19,7 +20,7 @@ public readonly record struct ProtectionProgress(int Done, int Total, string Cur
 public readonly record struct SealResult(int Sealed, int Pending);
 
 /// <summary>Resultado de abrir a pasta. <paramref name="Unverified"/> = arquivos que NÃO foram trancados por
-/// um aparelho de confiança (alguém pode tê-los plantado); eles vão para a subpasta "_NAO-VERIFICADO".</summary>
+/// um aparelho de confiança (alguém pode tê-los plantado); eles vão para a subpasta "_UNVERIFIED".</summary>
 public readonly record struct UnlockResult(int Files, int Unverified);
 
 public enum UnlockMethod { Password, Phrase, Identity }
@@ -60,7 +61,7 @@ public sealed class FolderProtectionService
     private static readonly byte[] SealSignInfo = "PassSecure2/sealed-file-signature/v1"u8.ToArray();
 
     /// <summary>Arquivos de origem não confirmada são restaurados aqui, separados dos demais.</summary>
-    public const string QuarantineFolder = "_NAO-VERIFICADO";
+    public const string QuarantineFolder = "_UNVERIFIED";
 
     // Limites aceitos para os parâmetros do Argon2 lidos dos metadados (que alguém pode ter alterado).
     private const int MinKdfMemoryKiB = 8 * 1024, MaxKdfMemoryKiB = 2 * 1024 * 1024;
@@ -127,7 +128,7 @@ public sealed class FolderProtectionService
         IProgress<ProtectionProgress>? progress = null, CancellationToken ct = default, bool hideNames = true)
     {
         EnsureFolder(folder);
-        if (IsProtected(folder)) throw new InvalidOperationException("Esta pasta já está protegida.");
+        if (IsProtected(folder)) throw new InvalidOperationException(L.T("Esta pasta já está protegida."));
         ValidatePassword(password);
 
         var engine = CryptoEngineRegistry.Default;
@@ -259,7 +260,7 @@ public sealed class FolderProtectionService
         CancellationToken ct = default, TimeSpan? minAge = null)
     {
         EnsureFolder(folder);
-        if (!IsProtected(folder)) throw new InvalidOperationException("Esta pasta não está protegida.");
+        if (!IsProtected(folder)) throw new InvalidOperationException(L.T("Esta pasta não está protegida."));
 
         ProtectionMetadata meta;
         try { meta = ProtectionMetadata.Load(folder); }
@@ -269,7 +270,7 @@ public sealed class FolderProtectionService
             throw;
         }
         if (!CanSeal(meta))
-            throw new InvalidOperationException("Abra esta pasta uma vez com a senha neste aparelho para ativar a proteção automática.");
+            throw new InvalidOperationException(L.T("Abra esta pasta uma vez com a senha neste aparelho para ativar a proteção automática."));
 
         var engine = CryptoEngineRegistry.Get(meta.EngineId);
         var encrypt = SealedEncryptor(engine, Convert.FromBase64String(meta.SealX25519!), Convert.FromBase64String(meta.SealMlKem768!));
@@ -315,12 +316,12 @@ public sealed class FolderProtectionService
     /// <summary>Dá acesso à pasta para o dono do cartão de contato (troca híbrida X25519 + ML-KEM-768).</summary>
     public void Share(string folder, UnlockRequest request, ContactCard contact)
     {
-        if (!contact.VerifySelfSignature()) throw new InvalidDataException("Arquivo de contato inválido ou adulterado.");
+        if (!contact.VerifySelfSignature()) throw new InvalidDataException(L.T("Arquivo de contato inválido ou adulterado."));
         var (meta, folderKey) = OpenAsOwner(folder, request);
         try
         {
             if (meta.Recipients.Any(r => r.ContactId == contact.Fingerprint))
-                throw new InvalidOperationException($"{contact.Name} já tem acesso a esta pasta.");
+                throw new InvalidOperationException(L.F("{0} já tem acesso a esta pasta.", contact.Name));
             meta.Recipients.Add(CreateSlot(contact, folderKey));
             SaveOwned(meta, folder, folderKey);
             _audit?.Append(AuditEvent.Share, folder, $"{contact.Name} [{contact.Fingerprint}]");
@@ -341,7 +342,7 @@ public sealed class FolderProtectionService
         if (slot == null)
         {
             CryptographicOperations.ZeroMemory(folderKey);
-            throw new InvalidOperationException("Esta pessoa não tem acesso à pasta.");
+            throw new InvalidOperationException(L.T("Esta pessoa não tem acesso à pasta."));
         }
         meta.Recipients.Remove(slot);
         var words = RotateCore(folder, meta, folderKey, pw, progress, ct);
@@ -387,8 +388,7 @@ public sealed class FolderProtectionService
                 // Passar para a chave da pasta tornaria o arquivo "confiável": só vale para os já confirmados.
                 if (sealedFiles.Any(f => !IsTrustedSealedFile(f, meta.TrustedSealers, trustUnsigned)))
                     throw new InvalidOperationException(
-                        "Há arquivos trancados de origem não confirmada. Abra a pasta, confira o que aparecer em " +
-                        $"\"{QuarantineFolder}\" e tranque de novo antes de trocar a chave.");
+                        L.F("Há arquivos trancados de origem não confirmada. Abra a pasta, confira o que aparecer em \"{0}\" e tranque de novo antes de trocar a chave.", QuarantineFolder));
                 foreach (var f in sealedFiles)
                     PipeReEncrypt(f, (inS, outS) => DecryptAny(engine, inS, outS, oldKey, seal, meta.TrustedSealers, trustUnsigned),
                         (inS, outS) => engine.Encrypt(inS, outS, oldKey));
@@ -501,7 +501,7 @@ public sealed class FolderProtectionService
         var raw = KeyWrap.Unwrap(Convert.FromBase64String(meta.SealPrivateWrapped), folderKey);
         try
         {
-            if (raw.Length <= 32) throw new CryptographicException("Chave da pasta inválida.");
+            if (raw.Length <= 32) throw new CryptographicException(L.T("Chave da pasta inválida."));
             return new SealKeys(raw[..32], Convert.FromBase64String(meta.SealX25519), raw[32..], Convert.FromBase64String(meta.SealMlKem768));
         }
         finally { CryptographicOperations.ZeroMemory(raw); }
@@ -539,7 +539,7 @@ public sealed class FolderProtectionService
 
     private static void WriteBlock(Stream output, byte[] data)
     {
-        if (data.Length > ushort.MaxValue) throw new InvalidOperationException("Bloco grande demais.");
+        if (data.Length > ushort.MaxValue) throw new InvalidOperationException(L.T("Bloco grande demais."));
         var length = new byte[2];
         BinaryPrimitives.WriteUInt16BigEndian(length, (ushort)data.Length);
         output.Write(length);
@@ -549,10 +549,10 @@ public sealed class FolderProtectionService
     private static byte[] ReadBlock(Stream input, int minLength)
     {
         var length = new byte[2];
-        if (ReadFull(input, length) != 2) throw new InvalidDataException("Arquivo criptografado incompleto ou corrompido.");
+        if (ReadFull(input, length) != 2) throw new InvalidDataException(L.T("Arquivo criptografado incompleto ou corrompido."));
         var data = new byte[BinaryPrimitives.ReadUInt16BigEndian(length)];
         if (data.Length < minLength || ReadFull(input, data) != data.Length)
-            throw new InvalidDataException("Arquivo criptografado incompleto ou corrompido.");
+            throw new InvalidDataException(L.T("Arquivo criptografado incompleto ou corrompido."));
         return data;
     }
 
@@ -587,7 +587,7 @@ public sealed class FolderProtectionService
             return true;
         }
 
-        if (seal == null) throw new InvalidDataException("Arquivo trancado sem senha, mas a pasta não tem a chave para abri-lo.");
+        if (seal == null) throw new InvalidDataException(L.T("Arquivo trancado sem senha, mas a pasta não tem a chave para abri-lo."));
         var encapsulation = ReadBlock(input, 33);
         bool trusted = signed ? IsTrustedSignature(encapsulation, ReadBlock(input, 1), trustedSealers) || trustUnsigned : trustUnsigned;
 
@@ -682,14 +682,14 @@ public sealed class FolderProtectionService
     private (ProtectionMetadata Meta, byte[] FolderKey) OpenAsOwner(string folder, UnlockRequest request)
     {
         if (request.Method == UnlockMethod.Identity)
-            throw new UnauthorizedAccessException("Só o dono da pasta (com a senha ou as palavras) pode fazer isso.");
+            throw new UnauthorizedAccessException(L.T("Só o dono da pasta (com a senha ou as palavras) pode fazer isso."));
         return Open(folder, request);
     }
 
     private (ProtectionMetadata Meta, byte[] FolderKey) Open(string folder, UnlockRequest request)
     {
         EnsureFolder(folder);
-        if (!IsProtected(folder)) throw new InvalidOperationException("Esta pasta não está protegida.");
+        if (!IsProtected(folder)) throw new InvalidOperationException(L.T("Esta pasta não está protegida."));
         CheckThrottle(folder);
 
         ProtectionMetadata meta;
@@ -708,9 +708,9 @@ public sealed class FolderProtectionService
             _audit?.Append(AuditEvent.UnlockFailed, folder, $"via {Describe(request.Method)}");
             throw new UnauthorizedAccessException(request.Method switch
             {
-                UnlockMethod.Password => "Senha incorreta.",
-                UnlockMethod.Phrase => "Palavras incorretas.",
-                _ => "Este aparelho não conseguiu abrir a pasta.",
+                UnlockMethod.Password => L.T("Senha incorreta."),
+                UnlockMethod.Phrase => L.T("Palavras incorretas."),
+                _ => L.T("Este aparelho não conseguiu abrir a pasta."),
             });
         }
 
@@ -731,7 +731,7 @@ public sealed class FolderProtectionService
         if (meta.KdfMemoryKiB < MinKdfMemoryKiB || meta.KdfMemoryKiB > MaxKdfMemoryKiB ||
             meta.KdfIterations < 1 || meta.KdfIterations > MaxKdfIterations ||
             meta.KdfParallelism < 1 || meta.KdfParallelism > MaxKdfParallelism)
-            throw new MetadataTamperedException("Os metadados da pasta têm parâmetros de senha fora do esperado (podem ter sido alterados).");
+            throw new MetadataTamperedException(L.T("Os metadados da pasta têm parâmetros de senha fora do esperado (podem ter sido alterados)."));
         var kdf = new KdfParams(meta.KdfMemoryKiB, meta.KdfIterations, meta.KdfParallelism);
         switch (request.Method)
         {
@@ -763,7 +763,7 @@ public sealed class FolderProtectionService
         if (_attempts.TryGetValue(Path.GetFullPath(folder), out var a) && a.BlockedUntil > DateTime.UtcNow)
         {
             var secs = (int)Math.Ceiling((a.BlockedUntil - DateTime.UtcNow).TotalSeconds);
-            throw new UnauthorizedAccessException($"Muitas tentativas erradas. Aguarde {secs} segundo(s).");
+            throw new UnauthorizedAccessException(L.F("Muitas tentativas erradas. Aguarde {0} segundo(s).", secs));
         }
     }
 
@@ -829,12 +829,12 @@ public sealed class FolderProtectionService
     private static string ResolvePassword(UnlockRequest request, string? password)
     {
         var pw = password ?? (request.Method == UnlockMethod.Password ? request.Secret : null)
-            ?? throw new ArgumentException("Para trocar a chave da pasta é preciso informar a senha (atual ou nova).");
+            ?? throw new ArgumentException(L.T("Para trocar a chave da pasta é preciso informar a senha (atual ou nova)."));
         // Senha nova passa pela regra completa; a senha atual (já em uso) só precisa estar no formato.
         if (password != null) ValidatePassword(pw);
         else if (!PasswordPolicy.MeetsFormat(pw))
-            throw new ArgumentException("Sua senha atual é do formato antigo (menor). Use \"Trocar senha...\" para criar uma " +
-                $"no formato novo ({PasswordPolicy.LetterCount} letras e {PasswordPolicy.DigitCount} números) e depois troque a chave.");
+            throw new ArgumentException(L.F("Sua senha atual é do formato antigo (menor). Use \"Trocar senha...\" para criar uma no formato novo ({0} letras e {1} números) e depois troque a chave.",
+                PasswordPolicy.LetterCount, PasswordPolicy.DigitCount));
         return pw;
     }
 
@@ -972,7 +972,7 @@ public sealed class FolderProtectionService
             {
                 var sink = new EnvelopeSink(output);
                 trusted = decrypt(input, sink);
-                if (!sink.HeaderComplete) throw new InvalidDataException("Arquivo protegido sem o cabeçalho de nome (corrompido).");
+                if (!sink.HeaderComplete) throw new InvalidDataException(L.T("Arquivo protegido sem o cabeçalho de nome (corrompido)."));
                 (relativePath, lastWriteUtc, attrs) = (sink.RelativePath, sink.LastWriteUtc, sink.Attributes);
                 output.Flush(flushToDisk: true);
             }
@@ -1011,13 +1011,13 @@ public sealed class FolderProtectionService
         var invalid = Path.GetInvalidFileNameChars();
         if (Path.IsPathRooted(relativePath) ||
             parts.Any(p => p.Length == 0 || p == "." || p == ".." || p.IndexOfAny(invalid) >= 0))
-            throw new InvalidDataException("Nome de arquivo inválido dentro do arquivo protegido.");
+            throw new InvalidDataException(L.T("Nome de arquivo inválido dentro do arquivo protegido."));
 
         var root = Path.GetFullPath(folder);
         if (!root.EndsWith(Path.DirectorySeparatorChar)) root += Path.DirectorySeparatorChar;
         var full = Path.GetFullPath(Path.Combine(root, Path.Combine(parts)));
         if (!full.StartsWith(root, StringComparison.OrdinalIgnoreCase))
-            throw new InvalidDataException("Nome de arquivo inválido dentro do arquivo protegido.");
+            throw new InvalidDataException(L.T("Nome de arquivo inválido dentro do arquivo protegido."));
 
         // Nenhuma pasta do caminho pode ser junção ou atalho simbólico: gravar "dentro" dela seria gravar fora da pasta.
         var current = root.TrimEnd(Path.DirectorySeparatorChar);
@@ -1026,7 +1026,7 @@ public sealed class FolderProtectionService
             current = Path.Combine(current, part);
             if (!Directory.Exists(current)) break; // daqui para baixo ainda não existe; será criado como pasta comum
             if ((File.GetAttributes(current) & FileAttributes.ReparsePoint) != 0)
-                throw new InvalidDataException("O caminho do arquivo passa por um atalho de pasta; recusado por segurança.");
+                throw new InvalidDataException(L.T("O caminho do arquivo passa por um atalho de pasta; recusado por segurança."));
         }
         return full;
     }
@@ -1164,6 +1164,6 @@ public sealed class FolderProtectionService
 
     private static void EnsureFolder(string folder)
     {
-        if (!Directory.Exists(folder)) throw new DirectoryNotFoundException($"Pasta não encontrada: {folder}");
+        if (!Directory.Exists(folder)) throw new DirectoryNotFoundException(L.F("Pasta não encontrada: {0}", folder));
     }
 }

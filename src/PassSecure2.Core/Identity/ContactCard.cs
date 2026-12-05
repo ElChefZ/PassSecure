@@ -1,3 +1,4 @@
+using PassSecure2.Core.Localization;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
@@ -47,9 +48,9 @@ public sealed class ContactCard
     {
         ContactCard card;
         try { card = JsonSerializer.Deserialize<ContactCard>(json) ?? throw new InvalidDataException(); }
-        catch (Exception) { throw new InvalidDataException("Arquivo de contato inválido."); }
+        catch (Exception) { throw new InvalidDataException(L.T("Arquivo de contato inválido.")); }
         if (card.Version != 1 || !card.VerifySelfSignature())
-            throw new InvalidDataException("Arquivo de contato inválido ou adulterado.");
+            throw new InvalidDataException(L.T("Arquivo de contato inválido ou adulterado."));
         return card;
     }
 

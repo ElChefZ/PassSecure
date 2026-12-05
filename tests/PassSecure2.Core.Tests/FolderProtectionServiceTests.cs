@@ -61,7 +61,7 @@ public class FolderProtectionServiceTests : TestFolder
         for (int i = 0; i < 4; i++)
             Assert.Throws<UnauthorizedAccessException>(() => Owner.Unprotect(Dir, UnlockRequest.WithPassword("errada12345x")));
         var ex = Assert.Throws<UnauthorizedAccessException>(() => Owner.Unprotect(Dir, UnlockRequest.WithPassword(Pw)));
-        Assert.Contains("Aguarde", ex.Message);
+        Assert.Contains("Wait", ex.Message);
     }
 
     [Fact]

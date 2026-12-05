@@ -1,3 +1,4 @@
+using PassSecure2.Core.Localization;
 using System.Buffers.Binary;
 using System.Security.Cryptography;
 
@@ -57,7 +58,7 @@ public sealed class AesGcmCryptoEngine : ICryptoEngine
     {
         Span<byte> header = stackalloc byte[12];
         if (ReadFull(input, header) != 12 || !header[..4].SequenceEqual(Magic))
-            throw new InvalidDataException("Arquivo não está no formato PassSecure2.");
+            throw new InvalidDataException(L.T("Arquivo não está no formato PassSecure2."));
         var prefix = header[4..].ToArray();
 
         using var aes = new AesGcm(key, TagSize);
@@ -70,10 +71,10 @@ public sealed class AesGcmCryptoEngine : ICryptoEngine
         {
             int flag = input.ReadByte();
             if (flag is not (0 or 1) || ReadFull(input, len) != 4)
-                throw new InvalidDataException("Arquivo criptografado incompleto ou corrompido.");
+                throw new InvalidDataException(L.T("Arquivo criptografado incompleto ou corrompido."));
             int n = BinaryPrimitives.ReadInt32BigEndian(len);
             if (n < 0 || n > ChunkSize || ReadFull(input, cipher.AsSpan(0, n)) != n || ReadFull(input, tag) != TagSize)
-                throw new InvalidDataException("Arquivo criptografado incompleto ou corrompido.");
+                throw new InvalidDataException(L.T("Arquivo criptografado incompleto ou corrompido."));
 
             bool final = flag == 1;
             aes.Decrypt(Nonce(prefix, index), cipher.AsSpan(0, n), tag, plain.AsSpan(0, n), Aad(index, final));
@@ -82,7 +83,7 @@ public sealed class AesGcmCryptoEngine : ICryptoEngine
             index++;
         }
         CryptographicOperations.ZeroMemory(plain);
-        if (input.ReadByte() != -1) throw new InvalidDataException("Dados extras após o fim do arquivo.");
+        if (input.ReadByte() != -1) throw new InvalidDataException(L.T("Dados extras após o fim do arquivo."));
     }
 
     private static byte[] Nonce(byte[] prefix, uint index)

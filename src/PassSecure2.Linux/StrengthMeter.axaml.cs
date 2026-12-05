@@ -1,3 +1,4 @@
+using PassSecure2.Core.Localization;
 using Avalonia.Controls;
 using Avalonia.Media;
 using PassSecure2.Core.Security;
@@ -54,9 +55,9 @@ public partial class StrengthMeter : UserControl
     {
         var strength = PasswordStrength.Evaluate(password);
         if (strength.Level != PasswordStrength.Level.Fraca && strength.Warnings.Count == 0) return true;
-        var parts = new List<string> { $"Força da senha: {strength.Label}." };
+        var parts = new List<string> { L.F("Força da senha: {0}.", strength.Label) };
         parts.AddRange(strength.Warnings);
-        parts.Add("Você pode voltar e trocar, ou usar esta senha mesmo assim.");
-        return await MessageDialog.Confirm(owner, "Senha previsível", string.Join("\n\n", parts), "Usar mesmo assim");
+        parts.Add(L.T("Você pode voltar e trocar, ou usar esta senha mesmo assim."));
+        return await MessageDialog.Confirm(owner, L.T("Senha previsível"), string.Join("\n\n", parts), L.T("Usar mesmo assim"));
     }
 }

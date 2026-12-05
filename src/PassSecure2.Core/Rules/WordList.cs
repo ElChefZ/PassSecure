@@ -1,3 +1,4 @@
+using PassSecure2.Core.Localization;
 using System.Reflection;
 using System.Security.Cryptography;
 using System.Text;
@@ -26,7 +27,7 @@ public static class WordList
     private static string[] Load()
     {
         using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("PassSecure2.Core.words.bin")
-            ?? throw new InvalidOperationException("Lista de palavras não encontrada.");
+            ?? throw new InvalidOperationException(L.T("Lista de palavras não encontrada."));
         using var ms = new MemoryStream();
         stream.CopyTo(ms);
         var blob = ms.ToArray();
@@ -45,7 +46,7 @@ public static class WordList
         }
         catch (CryptographicException)
         {
-            throw new InvalidOperationException("Lista de palavras corrompida ou adulterada.");
+            throw new InvalidOperationException(L.T("Lista de palavras corrompida ou adulterada."));
         }
         finally
         {

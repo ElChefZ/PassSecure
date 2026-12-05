@@ -1,3 +1,4 @@
+using PassSecure2.Core.Localization;
 using System.Security.Cryptography;
 using System.Text.Json;
 using PassSecure2.Core.Pq;
@@ -57,7 +58,7 @@ public sealed class DeviceIdentity
     internal byte[] Serialize() => JsonSerializer.SerializeToUtf8Bytes(this);
 
     internal static DeviceIdentity Deserialize(byte[] data) =>
-        JsonSerializer.Deserialize<DeviceIdentity>(data) ?? throw new InvalidDataException("Identidade inválida.");
+        JsonSerializer.Deserialize<DeviceIdentity>(data) ?? throw new InvalidDataException(L.T("Identidade inválida."));
 
     public void Wipe()
     {

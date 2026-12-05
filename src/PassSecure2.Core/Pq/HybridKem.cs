@@ -1,3 +1,4 @@
+using PassSecure2.Core.Localization;
 using System.Security.Cryptography;
 using System.Text;
 using Org.BouncyCastle.Crypto.Agreement;
@@ -59,7 +60,7 @@ public static class HybridKem
     public static byte[] Decapsulate(byte[] encapsulation, byte[] myX25519Private, byte[] myX25519Public,
         byte[] myMlKemPrivate, byte[] myMlKemPublic)
     {
-        if (encapsulation.Length <= X25519Size) throw new CryptographicException("Encapsulamento inválido.");
+        if (encapsulation.Length <= X25519Size) throw new CryptographicException(L.T("Encapsulamento inválido."));
         var ephPub = encapsulation[..X25519Size];
         var kemCt = encapsulation[X25519Size..];
 

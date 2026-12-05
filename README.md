@@ -17,8 +17,12 @@
 **100% free and open source.** No ads, no account, no subscription, no paid tier. It works fully offline and sends nothing anywhere.
 
 <p align="center">
-<img src="assets/screenshots/01-tela-inicial.png" alt="PassSecure main window" width="420">
-<img src="assets/screenshots/02-senha-muito-forte.png" alt="Creating a password with the strength meter" width="420">
+<img src="assets/screenshots/demo.gif" alt="PassSecure strength meter going from Weak to Very strong while typing" width="560">
+</p>
+
+<p align="center">
+<img src="assets/screenshots/01-main-window.png" alt="PassSecure main window" width="420">
+<img src="assets/screenshots/02-strength-meter.png" alt="Creating a password with the strength meter" width="420">
 </p>
 
 ## What it does
@@ -31,6 +35,7 @@ Pick a folder and set a password. PassSecure encrypts every file inside it and h
 - **Shutting down, sleeping or restarting** with the folder open locks it first.
 - **Programs holding a file** (an open document, for example) are asked to close, so the file can be locked. Unsaved changes in them are lost; this can be turned off.
 - **12 recovery words** open the folder if you forget the password. They are shown once.
+- **English, Português and Español**: choose the language in the app (English by default).
 
 Someone who copies the folder, or boots your PC from a USB stick, sees only files with random names and random-looking content.
 

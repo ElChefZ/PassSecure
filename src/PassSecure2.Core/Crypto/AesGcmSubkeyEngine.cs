@@ -1,3 +1,4 @@
+using PassSecure2.Core.Localization;
 using System.Security.Cryptography;
 
 namespace PassSecure2.Core.Crypto;
@@ -42,7 +43,7 @@ public sealed class AesGcmSubkeyEngine : ICryptoEngine
             total += read;
         }
         if (total != header.Length || !header.AsSpan(0, Magic.Length).SequenceEqual(Magic))
-            throw new InvalidDataException("Arquivo não está no formato PassSecure2.");
+            throw new InvalidDataException(L.T("Arquivo não está no formato PassSecure2."));
 
         var fileKey = HKDF.DeriveKey(HashAlgorithmName.SHA256, key, 32, salt: header[Magic.Length..], info: Info);
         try { _inner.Decrypt(input, output, fileKey); }

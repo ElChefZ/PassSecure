@@ -14,6 +14,9 @@ public sealed class AppSettings
     /// <summary>Já ligamos o "Iniciar com o sistema" na primeira vez? Depois disso, vale o que o usuário escolher.</summary>
     public bool AutoStartInitialized { get; set; }
 
+    /// <summary>Idioma das telas: "en" (padrão), "pt" ou "es".</summary>
+    public string Language { get; set; } = PassSecure2.Core.Localization.L.Default;
+
     private string _path = "";
 
     public static AppSettings Load(string directory)

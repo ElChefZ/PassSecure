@@ -1,3 +1,4 @@
+using PassSecure2.Core.Localization;
 namespace PassSecure2.Core.Security;
 
 /// <summary>
@@ -27,20 +28,20 @@ public static class PasswordPolicy
     /// <returns>null se a senha é válida; senão a mensagem de erro.</returns>
     public static string? Validate(string password, string confirmation)
     {
-        if (string.IsNullOrEmpty(password)) return "Digite uma senha.";
+        if (string.IsNullOrEmpty(password)) return L.T("Digite uma senha.");
         var error = FormatError(password) ?? WeaknessError(password);
         if (error != null) return error;
-        if (password != confirmation) return "As senhas não conferem.";
+        if (password != confirmation) return L.T("As senhas não conferem.");
         return null;
     }
 
     private static string? FormatError(string password)
     {
-        if (password.Length > MaxLength) return $"A senha pode ter no máximo {MaxLength} caracteres.";
-        if (password.Any(char.IsControl)) return "A senha tem um caractere inválido.";
+        if (password.Length > MaxLength) return L.F("A senha pode ter no máximo {0} caracteres.", MaxLength);
+        if (password.Any(char.IsControl)) return L.T("A senha tem um caractere inválido.");
         if (password.Length < MinLength || password.Count(IsRuleLetter) < LetterCount || password.Count(IsRuleDigit) < DigitCount)
-            return $"A senha precisa de pelo menos {MinLength} caracteres, com no mínimo {LetterCount} letras (sem acento) e {DigitCount} números. " +
-                   "Pode ser mais longa e ter símbolos e espaços.";
+            return L.F("A senha precisa de pelo menos {0} caracteres, com no mínimo {1} letras (sem acento) e {2} números. Pode ser mais longa e ter símbolos e espaços.",
+                       MinLength, LetterCount, DigitCount);
         return null;
     }
 
@@ -48,7 +49,7 @@ public static class PasswordPolicy
     private static string? WeaknessError(string password)
     {
         var lower = password.ToLowerInvariant();
-        const string message = "Senha fácil de adivinhar: evite sequências (12345, abcde, qwert) e caracteres repetidos.";
+        var message = L.T("Senha fácil de adivinhar: evite sequências (12345, abcde, qwert) e caracteres repetidos.");
         if (lower.Distinct().Count() < MinDistinct) return message;
         if (HasRun(lower)) return message;
         foreach (var row in KeyboardRows)
@@ -83,7 +84,7 @@ public static class PasswordPolicy
     public static (string Letters, int Number) Split(string password)
     {
         if (FormatError(password) != null)
-            throw new ArgumentException($"Senha fora do formato: mínimo de {LetterCount} letras e {DigitCount} números.");
+            throw new ArgumentException(L.F("Senha fora do formato: mínimo de {0} letras e {1} números.", LetterCount, DigitCount));
         var letters = new string(password.Where(IsRuleLetter).Take(LetterCount).ToArray());
         var digits = new string(password.Where(IsRuleDigit).Take(DigitCount).ToArray());
         return (letters, int.Parse(digits));

@@ -1,5 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:PassSecure2.Linux"
         xmlns:local="using:PassSecure2.Linux"
         x:Class="PassSecure2.Linux.MainWindow"
         Title="PassSecure" Width="700" SizeToContent="Height" CanResize="False"
@@ -11,14 +12,16 @@
             <Button DockPanel.Dock="Right" Classes="ghost" Click="Audit_Click" VerticalAlignment="Center">
                 <StackPanel Orientation="Horizontal" Spacing="8">
                     <PathIcon Data="{StaticResource IconAudit}"/>
-                    <TextBlock Text="Auditoria"/>
+                    <TextBlock Text="{l:T 'Auditoria'}"/>
                 </StackPanel>
             </Button>
+            <ComboBox x:Name="LanguageBox" DockPanel.Dock="Right" Width="124" Margin="6,0,0,0" VerticalAlignment="Center"
+                      SelectionChanged="Language_Changed" ToolTip.Tip="Language / Idioma"/>
             <Button DockPanel.Dock="Right" Classes="ghost" Click="Support_Click" VerticalAlignment="Center" Margin="0,0,6,0"
-                    ToolTip.Tip="Apoiar o projeto (doação opcional)">
+                    ToolTip.Tip="{l:T 'Apoiar o projeto (doação opcional)'}">
                 <StackPanel Orientation="Horizontal" Spacing="8">
                     <PathIcon Data="{StaticResource IconHeart}"/>
-                    <TextBlock Text="Apoiar"/>
+                    <TextBlock Text="{l:T 'Apoiar'}"/>
                 </StackPanel>
             </Button>
             <StackPanel>
@@ -30,12 +33,12 @@
         <!-- Pasta e estado -->
         <Border Classes="card" Margin="0,0,0,12">
             <StackPanel>
-                <TextBlock Text="Pasta" Classes="label"/>
+                <TextBlock Text="{l:T 'Pasta'}" Classes="label"/>
                 <DockPanel Margin="0,6,0,16">
                     <Button x:Name="BrowseButton" DockPanel.Dock="Right" Margin="8,0,0,0" Click="Browse_Click">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <PathIcon Data="{StaticResource IconFolderOpen}"/>
-                            <TextBlock Text="Escolher..."/>
+                            <TextBlock Text="{l:T 'Escolher...'}"/>
                         </StackPanel>
                     </Button>
                     <TextBox x:Name="FolderBox" IsReadOnly="True"/>
@@ -45,7 +48,7 @@
                         <PathIcon x:Name="StatusIcon" Data="{StaticResource IconFolder}" Foreground="{StaticResource PsTextSecondaryBrush}"/>
                     </Border>
                     <StackPanel VerticalAlignment="Center">
-                        <TextBlock x:Name="StatusTitle" Classes="title" Text="Escolha uma pasta"/>
+                        <TextBlock x:Name="StatusTitle" Classes="title" Text="{l:T 'Escolha uma pasta'}"/>
                         <TextBlock x:Name="StatusText" Classes="body" Margin="0,3,0,0"/>
                     </StackPanel>
                 </DockPanel>
@@ -56,53 +59,53 @@
         <Border Classes="card" Margin="0,0,0,14">
             <StackPanel>
                 <StackPanel x:Name="MethodPanel" Orientation="Horizontal" Spacing="12" Margin="0,0,0,14" IsVisible="False">
-                    <TextBlock Text="Usar" Classes="label" VerticalAlignment="Center"/>
-                    <RadioButton x:Name="UsePassword" GroupName="method" Content="Senha" IsChecked="True"/>
-                    <RadioButton x:Name="UsePhrase" GroupName="method" Content="Palavras de recuperação"/>
+                    <TextBlock Text="{l:T 'Usar'}" Classes="label" VerticalAlignment="Center"/>
+                    <RadioButton x:Name="UsePassword" GroupName="method" Content="{l:T 'Senha'}" IsChecked="True"/>
+                    <RadioButton x:Name="UsePhrase" GroupName="method" Content="{l:T 'Palavras de recuperação'}"/>
                 </StackPanel>
 
                 <StackPanel x:Name="PasswordPanel">
-                    <TextBlock Text="Senha" Classes="label"/>
+                    <TextBlock Text="{l:T 'Senha'}" Classes="label"/>
                     <TextBox x:Name="PasswordBox" PasswordChar="•" MaxLength="64" Margin="0,6,0,4"/>
                     <local:StrengthMeter x:Name="Meter" Margin="0,2,0,0"/>
                     <TextBlock Classes="hint" Margin="0,0,0,12"
-                               Text="Mínimo de 18 caracteres, com pelo menos 12 letras e 6 números. Quanto mais longa, mais forte."/>
+                               Text="{l:T 'Mínimo de 18 caracteres, com pelo menos 12 letras e 6 números. Quanto mais longa, mais forte.'}"/>
                     <StackPanel x:Name="ConfirmPanel">
-                        <TextBlock Text="Confirmar senha" Classes="label"/>
+                        <TextBlock Text="{l:T 'Confirmar senha'}" Classes="label"/>
                         <TextBox x:Name="ConfirmBox" PasswordChar="•" MaxLength="64" Margin="0,6,0,14"/>
                     </StackPanel>
                 </StackPanel>
 
                 <StackPanel x:Name="PhrasePanel" IsVisible="False">
-                    <TextBlock Text="Palavras de recuperação" Classes="label"/>
+                    <TextBlock Text="{l:T 'Palavras de recuperação'}" Classes="label"/>
                     <local:PhraseInput x:Name="PhraseBox" Margin="0,8,0,0"/>
                     <TextBlock Classes="hint" Margin="0,0,0,12"
-                               Text="Uma palavra por campo, na ordem. Dá para colar as 12 de uma vez no primeiro campo. Pastas antigas usam só 7."/>
+                               Text="{l:T 'Uma palavra por campo, na ordem. Dá para colar as 12 de uma vez no primeiro campo. Pastas antigas usam só 7.'}"/>
                 </StackPanel>
 
                 <WrapPanel>
                     <Button x:Name="ProtectButton" Classes="primary" Click="Protect_Click" IsEnabled="False" Margin="0,0,8,8">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <PathIcon Data="{StaticResource IconShieldCheck}"/>
-                            <TextBlock Text="Proteger pasta"/>
+                            <TextBlock Text="{l:T 'Proteger pasta'}"/>
                         </StackPanel>
                     </Button>
                     <Button x:Name="OpenButton" Classes="primary" Click="Open_Click" IsVisible="False" Margin="0,0,8,8">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <PathIcon Data="{StaticResource IconLockOpen}"/>
-                            <TextBlock Text="Abrir pasta..."/>
+                            <TextBlock Text="{l:T 'Abrir pasta...'}"/>
                         </StackPanel>
                     </Button>
                     <Button x:Name="LockButton" Classes="primary" Click="Lock_Click" IsVisible="False" Margin="0,0,8,8">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <PathIcon Data="{StaticResource IconLock}"/>
-                            <TextBlock Text="Trancar agora"/>
+                            <TextBlock Text="{l:T 'Trancar agora'}"/>
                         </StackPanel>
                     </Button>
                     <Button x:Name="AddNewButton" Click="AddNew_Click" IsVisible="False" Margin="0,0,8,8">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <PathIcon Data="{StaticResource IconPlus}"/>
-                            <TextBlock Text="Proteger arquivos novos"/>
+                            <TextBlock Text="{l:T 'Proteger arquivos novos'}"/>
                         </StackPanel>
                     </Button>
                 </WrapPanel>
@@ -113,19 +116,19 @@
                         <Button x:Name="ChangePasswordButton" Click="ChangePassword_Click" Margin="0,0,8,0">
                             <StackPanel Orientation="Horizontal" Spacing="8">
                                 <PathIcon Data="{StaticResource IconKey}"/>
-                                <TextBlock Text="Trocar senha..."/>
+                                <TextBlock Text="{l:T 'Trocar senha...'}"/>
                             </StackPanel>
                         </Button>
                         <Button x:Name="RotateButton" Click="Rotate_Click" Margin="0,0,8,0">
                             <StackPanel Orientation="Horizontal" Spacing="8">
                                 <PathIcon Data="{StaticResource IconRotate}"/>
-                                <TextBlock Text="Trocar chave..."/>
+                                <TextBlock Text="{l:T 'Trocar chave...'}"/>
                             </StackPanel>
                         </Button>
                         <Button x:Name="UnprotectButton" Classes="danger" Click="Unprotect_Click" IsEnabled="False">
                             <StackPanel Orientation="Horizontal" Spacing="8">
                                 <PathIcon Data="{StaticResource IconShieldSlash}"/>
-                                <TextBlock Text="Remover proteção"/>
+                                <TextBlock Text="{l:T 'Remover proteção'}"/>
                             </StackPanel>
                         </Button>
                     </WrapPanel>

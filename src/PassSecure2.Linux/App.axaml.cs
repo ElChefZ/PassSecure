@@ -1,3 +1,4 @@
+using PassSecure2.Core.Localization;
 using System.Runtime.InteropServices;
 using Avalonia;
 using Avalonia.Controls;
@@ -32,11 +33,42 @@ public partial class App : Application
             catch (Exception ex)
             {
                 Console.Error.WriteLine("PassSecure: " + ex);
-                Notifier.Show($"Não foi possível iniciar o PassSecure: {ex.Message}", true);
+                Notifier.Show(L.F("Não foi possível iniciar o PassSecure: {0}", ex.Message), true);
                 desktop.Shutdown(1);
             }
         }
         base.OnFrameworkInitializationCompleted();
+    }
+
+    private FolderProtectionService? _service;
+    private AuditLog? _audit;
+    private FolderRegistry? _registry;
+
+    private MainWindow CreateMain()
+    {
+        var main = new MainWindow(_service!, _audit!, _registry!) { Tray = _tray };
+        main.Closing += (_, e) =>
+        {
+            if (_exiting || !ReferenceEquals(main, _main)) return;
+            e.Cancel = true; // fechar a janela só esconde; o app continua na bandeja
+            main.Hide();
+        };
+        _main = main;
+        return main;
+    }
+
+    /// <summary>Idioma trocado: abre uma janela nova no idioma escolhido, no lugar da antiga, mantendo a pasta.</summary>
+    private void RecreateMain()
+    {
+        if (_main == null || _exiting) return;
+        var old = _main;
+        bool visible = old.IsVisible;
+        var folder = old.SelectedFolder;
+        old.Detach();
+        var main = CreateMain();
+        if (!string.IsNullOrEmpty(folder)) main.SelectFolder(folder);
+        if (visible) { main.Show(); main.Activate(); }
+        old.Close();
     }
 
     private void Start()
@@ -49,20 +81,14 @@ public partial class App : Application
         var service = new FolderProtectionService(identity, audit);
         var registry = new FolderRegistry(store.Directory);
         var settings = AppSettings.Load(store.Directory);
+        L.Set(settings.Language); // inglês por padrão
 
-        Program.Trace("janela principal...");
-        var main = new MainWindow(service, audit, registry);
+        _service = service; _audit = audit; _registry = registry;
         Program.Trace("bandeja...");
-        var tray = new TrayController(service, registry, settings, ShowMain, ExitAsync);
-        main.Tray = tray;
-        main.Closing += (_, e) =>
-        {
-            if (_exiting) return;
-            e.Cancel = true; // fechar a janela só esconde; o app continua na bandeja
-            main.Hide();
-        };
-        _main = main;
-        _tray = tray;
+        _tray = new TrayController(service, registry, settings, ShowMain, ExitAsync);
+        Program.Trace("janela principal...");
+        CreateMain();
+        L.Changed += () => Dispatcher.UIThread.Post(RecreateMain);
 
         InstanceChannel.Listen(message => Dispatcher.UIThread.Post(() => Handle(message)));
 

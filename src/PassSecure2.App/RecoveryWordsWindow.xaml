@@ -1,7 +1,8 @@
 <Window x:Class="PassSecure2.App.RecoveryWordsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Palavras de recuperação" Width="560" SizeToContent="Height" ResizeMode="NoResize"
+        xmlns:l="clr-namespace:PassSecure2.App"
+        Title="{l:T 'Palavras de recuperação'}" Width="560" SizeToContent="Height" ResizeMode="NoResize"
         WindowStartupLocation="CenterOwner" Style="{StaticResource AppWindow}" Icon="/Assets/passsecure.ico">
     <StackPanel Margin="24,22,24,22">
         <DockPanel Margin="0,0,0,14">
@@ -11,19 +12,19 @@
                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
             <StackPanel VerticalAlignment="Center">
-                <TextBlock Text="Anote estas 12 palavras" Style="{StaticResource Title}"/>
+                <TextBlock Text="{l:T 'Anote estas 12 palavras'}" Style="{StaticResource Title}"/>
                 <TextBlock Style="{StaticResource Body}" Margin="0,3,0,0"
-                           Text="Em papel, nesta ordem. Elas abrem a pasta se você esquecer a senha."/>
+                           Text="{l:T 'Em papel, nesta ordem. Elas abrem a pasta se você esquecer a senha.'}"/>
             </StackPanel>
         </DockPanel>
         <TextBox x:Name="WordsBox" IsReadOnly="True" FontSize="16" FontFamily="Consolas" AcceptsReturn="True"
                  TextWrapping="Wrap" Padding="14,12" Margin="0,0,0,12"/>
         <TextBlock Style="{StaticResource Body}" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" Margin="0,0,0,14"
-                   Text="Elas não ficam salvas em lugar nenhum e não serão mostradas de novo."/>
+                   Text="{l:T 'Elas não ficam salvas em lugar nenhum e não serão mostradas de novo.'}"/>
         <DockPanel>
-            <Button DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" Content="Fechar" Margin="0"
+            <Button DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" Content="{l:T 'Fechar'}" Margin="0"
                     IsEnabled="{Binding IsChecked, ElementName=ConfirmCheck}" Click="Close_Click"/>
-            <CheckBox x:Name="ConfirmCheck" Content="Anotei as palavras" VerticalAlignment="Center" Foreground="{StaticResource TextBrush}"/>
+            <CheckBox x:Name="ConfirmCheck" Content="{l:T 'Anotei as palavras'}" VerticalAlignment="Center" Foreground="{StaticResource TextBrush}"/>
         </DockPanel>
     </StackPanel>
 </Window>

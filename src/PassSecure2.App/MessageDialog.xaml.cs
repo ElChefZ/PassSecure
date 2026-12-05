@@ -1,3 +1,4 @@
+using PassSecure2.Core.Localization;
 using System.Windows;
 using System.Windows.Media;
 
@@ -47,16 +48,16 @@ public partial class MessageDialog : Window
 
     private void Ok_Click(object sender, RoutedEventArgs e) => DialogResult = true;
 
-    public static void Info(Window? owner, string message, string title = "Pronto") =>
-        new MessageDialog(owner, DialogKind.Info, title, message, "OK", null).ShowDialog();
+    public static void Info(Window? owner, string message, string? title = null) =>
+        new MessageDialog(owner, DialogKind.Info, title ?? L.T("Pronto"), message, "OK", null).ShowDialog();
 
-    public static void Warn(Window? owner, string message, string title = "Atenção") =>
-        new MessageDialog(owner, DialogKind.Warning, title, message, "Entendi", null).ShowDialog();
+    public static void Warn(Window? owner, string message, string? title = null) =>
+        new MessageDialog(owner, DialogKind.Warning, title ?? L.T("Atenção"), message, L.T("Entendi"), null).ShowDialog();
 
-    public static void Error(Window? owner, string message, string title = "Não foi possível continuar") =>
-        new MessageDialog(owner, DialogKind.Error, title, message, "OK", null).ShowDialog();
+    public static void Error(Window? owner, string message, string? title = null) =>
+        new MessageDialog(owner, DialogKind.Error, title ?? L.T("Não foi possível continuar"), message, "OK", null).ShowDialog();
 
     /// <returns>true se a pessoa confirmou.</returns>
-    public static bool Confirm(Window? owner, string title, string message, string confirmText = "Continuar", bool danger = false) =>
-        new MessageDialog(owner, danger ? DialogKind.Danger : DialogKind.Warning, title, message, confirmText, "Cancelar").ShowDialog() == true;
+    public static bool Confirm(Window? owner, string title, string message, string? confirmText = null, bool danger = false) =>
+        new MessageDialog(owner, danger ? DialogKind.Danger : DialogKind.Warning, title, message, confirmText ?? L.T("Continuar"), L.T("Cancelar")).ShowDialog() == true;
 }

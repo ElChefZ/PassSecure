@@ -1,11 +1,15 @@
 [Desktop Entry]
 Type=Application
 Name=PassSecure
-GenericName=Pastas com senha
-Comment=Protege pastas com senha e criptografia
+GenericName=Password-protected folders
+GenericName[pt_BR]=Pastas com senha
+GenericName[es]=Carpetas con contraseña
+Comment=Protect folders with a password and encryption
+Comment[pt_BR]=Protege pastas com senha e criptografia
+Comment[es]=Protege carpetas con contraseña y cifrado
 Exec=@BIN@
 Icon=passsecure
 Terminal=false
 Categories=Utility;Security;
-Keywords=senha;pasta;criptografia;password;folder;encrypt;
+Keywords=password;folder;encrypt;senha;pasta;criptografia;contraseña;carpeta;cifrado;
 StartupWMClass=PassSecure

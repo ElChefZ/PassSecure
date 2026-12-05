@@ -1,3 +1,4 @@
+using PassSecure2.Core.Localization;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using PassSecure2.Core.Security;
@@ -9,7 +10,7 @@ public partial class NewPasswordWindow : Window, IDialogResult
     public bool Result { get; private set; }
     public string Password { get; private set; } = "";
 
-    public NewPasswordWindow() : this("Nova senha da pasta:") { }
+    public NewPasswordWindow() : this(L.T("Nova senha da pasta:")) { }
 
     public NewPasswordWindow(string prompt)
     {
@@ -24,7 +25,7 @@ public partial class NewPasswordWindow : Window, IDialogResult
         var error = PasswordPolicy.Validate(PasswordBox.Text ?? "", ConfirmBox.Text ?? "");
         if (error != null)
         {
-            await MessageDialog.Error(this, error, "Senha fora do formato");
+            await MessageDialog.Error(this, error, L.T("Senha fora do formato"));
             return;
         }
         if (!await StrengthMeter.ConfirmIfPredictable(this, PasswordBox.Text!)) return;

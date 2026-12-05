@@ -1,3 +1,4 @@
+using PassSecure2.Core.Localization;
 using System.Security.Cryptography;
 
 namespace PassSecure2.Core.Identity;
@@ -24,7 +25,7 @@ public sealed class IdentityStore
         // Windows: DPAPI. Linux: chaveiro do sistema (Secret Service / GNOME Keyring).
         if (OperatingSystem.IsWindows()) return new IdentityStore(DefaultDirectory, new DpapiSecretProtector());
         if (OperatingSystem.IsLinux()) return new IdentityStore(DefaultDirectory, new SecretServiceProtector());
-        throw new PlatformNotSupportedException("Sistema não suportado para guardar as chaves do aparelho.");
+        throw new PlatformNotSupportedException(L.T("Sistema não suportado para guardar as chaves do aparelho."));
     }
 
     public DeviceIdentity LoadOrCreate()
@@ -39,7 +40,7 @@ public sealed class IdentityStore
 
         System.IO.Directory.CreateDirectory(Directory);
         // Nome neutro: o login do Windows e o nome do PC não devem ir para dentro das pastas protegidas.
-        var identity = DeviceIdentity.Create($"Aparelho {Convert.ToHexString(RandomNumberGenerator.GetBytes(3))}");
+        var identity = DeviceIdentity.Create($"Device {Convert.ToHexString(RandomNumberGenerator.GetBytes(3))}");
         var data = identity.Serialize();
         try { File.WriteAllBytes(path, _protector.Protect(data)); }
         finally { CryptographicOperations.ZeroMemory(data); }

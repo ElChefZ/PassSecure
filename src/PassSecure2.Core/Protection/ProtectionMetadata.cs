@@ -1,3 +1,4 @@
+using PassSecure2.Core.Localization;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
@@ -81,11 +82,11 @@ public sealed class ProtectionMetadata
             meta = JsonSerializer.Deserialize<ProtectionMetadata>(File.ReadAllText(PathFor(folder)))
                 ?? throw new InvalidDataException();
         }
-        catch (JsonException) { throw new MetadataTamperedException("Metadados da pasta corrompidos."); }
+        catch (JsonException) { throw new MetadataTamperedException(L.T("Metadados da pasta corrompidos.")); }
 
         // Só o formato atual é aceito. O formato 2 (sem assinatura nem selo) deixaria qualquer pessoa
         // trocar campos dos metadados sem ser notada, então foi desativado.
-        if (meta.FormatVersion != CurrentVersion) throw new InvalidDataException("Versão de metadados não suportada.");
+        if (meta.FormatVersion != CurrentVersion) throw new InvalidDataException(L.T("Versão de metadados não suportada."));
         meta.VerifySignature();
         return meta;
     }
@@ -115,14 +116,14 @@ public sealed class ProtectionMetadata
     {
         var expected = HMACSHA256.HashData(IntegrityKey(folderKey), Canonical());
         if (!CryptographicOperations.FixedTimeEquals(expected, SafeBase64(IntegrityTag)))
-            throw new MetadataTamperedException("Os metadados da pasta foram alterados por alguém sem acesso.");
+            throw new MetadataTamperedException(L.T("Os metadados da pasta foram alterados por alguém sem acesso."));
     }
 
     private void VerifySignature()
     {
         if (Signer == null || !Signer.VerifySelfSignature() ||
             !Pq.MlDsa65.Verify(Convert.FromBase64String(Signer.MlDsa65), Canonical(), SafeBase64(Signature)))
-            throw new MetadataTamperedException("Assinatura dos metadados inválida: a pasta pode ter sido adulterada.");
+            throw new MetadataTamperedException(L.T("Assinatura dos metadados inválida: a pasta pode ter sido adulterada."));
     }
 
     private byte[] Canonical()

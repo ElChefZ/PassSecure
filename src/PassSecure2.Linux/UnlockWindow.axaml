@@ -1,8 +1,9 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:PassSecure2.Linux"
         xmlns:local="using:PassSecure2.Linux"
         x:Class="PassSecure2.Linux.UnlockWindow"
-        Title="PassSecure - pasta protegida" Width="600" SizeToContent="Height" CanResize="False"
+        Title="{l:T 'PassSecure - pasta protegida'}" Width="600" SizeToContent="Height" CanResize="False"
         WindowStartupLocation="CenterScreen" Topmost="True" Icon="/Assets/passsecure.png">
     <StackPanel Margin="24,22,24,22">
         <DockPanel Margin="0,0,0,16">
@@ -10,24 +11,24 @@
                 <PathIcon Data="{StaticResource IconLock}" Foreground="{StaticResource PsAccentBrush}"/>
             </Border>
             <StackPanel VerticalAlignment="Center">
-                <TextBlock Text="Esta pasta está trancada" Classes="title"/>
+                <TextBlock Text="{l:T 'Esta pasta está trancada'}" Classes="title"/>
                 <TextBlock x:Name="FolderText" Classes="hint" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Margin="0,3,0,0"/>
             </StackPanel>
         </DockPanel>
         <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,0,0,12">
-            <RadioButton x:Name="UsePassword" GroupName="unlockMethod" Content="Senha" IsChecked="True"/>
-            <RadioButton x:Name="UsePhrase" GroupName="unlockMethod" Content="Palavras de recuperação"/>
+            <RadioButton x:Name="UsePassword" GroupName="unlockMethod" Content="{l:T 'Senha'}" IsChecked="True"/>
+            <RadioButton x:Name="UsePhrase" GroupName="unlockMethod" Content="{l:T 'Palavras de recuperação'}"/>
         </StackPanel>
         <TextBox x:Name="PasswordBox" PasswordChar="•" MaxLength="64" Margin="0,0,0,10"/>
         <local:PhraseInput x:Name="PhraseBox" IsVisible="False" Margin="0,0,0,2"/>
         <TextBlock x:Name="MessageText" Classes="body" Margin="0,0,0,16"
-                   Text="Digite a senha para abrir. Ao fechar a janela da pasta no Nautilus, tudo é trancado de novo."/>
+                   Text="{l:T 'Digite a senha para abrir. Ao fechar a janela da pasta no Nautilus, tudo é trancado de novo.'}"/>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
-            <Button x:Name="CancelButton" Content="Cancelar" IsCancel="True" Click="Cancel_Click"/>
+            <Button x:Name="CancelButton" Content="{l:T 'Cancelar'}" IsCancel="True" Click="Cancel_Click"/>
             <Button x:Name="OkButton" Classes="primary" IsDefault="True" Click="Ok_Click">
                 <StackPanel Orientation="Horizontal" Spacing="8">
                     <PathIcon Data="{StaticResource IconLockOpen}"/>
-                    <TextBlock Text="Abrir"/>
+                    <TextBlock Text="{l:T 'Abrir'}"/>
                 </StackPanel>
             </Button>
         </StackPanel>

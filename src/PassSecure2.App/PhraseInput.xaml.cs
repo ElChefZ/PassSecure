@@ -1,3 +1,4 @@
+using PassSecure2.Core.Localization;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
@@ -33,7 +34,7 @@ public partial class PhraseInput : UserControl
                 Style = TryFindResource("Label") as Style,
             };
             var box = new TextBox { Tag = i, MaxLength = 32, Padding = new Thickness(8, 7, 8, 7) };
-            AutomationProperties.SetName(box, $"Palavra {i + 1} de {WordCount}");
+            AutomationProperties.SetName(box, L.F("Palavra {0} de {1}", i + 1, WordCount));
             box.PreviewKeyDown += Box_PreviewKeyDown;
             box.TextChanged += Box_TextChanged;
             DataObject.AddPastingHandler(box, Box_Pasting);

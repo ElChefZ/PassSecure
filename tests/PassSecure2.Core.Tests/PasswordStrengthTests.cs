@@ -11,15 +11,15 @@ public class PasswordStrengthTests
     [InlineData("joaosilvasantos19900315")] // AAAAMMDD
     [InlineData("joaosilva1985santos8231")] // ano em bloco de 4
     public void Date_in_digits_warns(string pw) =>
-        Assert.Contains(PasswordStrength.Evaluate(pw).Warnings, w => w.Contains("data"));
+        Assert.Contains(PasswordStrength.Evaluate(pw).Warnings, w => w.Contains("date"));
 
     [Fact]
     public void Repeated_digit_block_warns() =>
-        Assert.Contains(PasswordStrength.Evaluate("casazulverde121212").Warnings, w => w.Contains("padrão"));
+        Assert.Contains(PasswordStrength.Evaluate("casazulverde121212").Warnings, w => w.Contains("pattern"));
 
     [Fact]
     public void Random_digits_do_not_warn_about_dates() =>
-        Assert.DoesNotContain(PasswordStrength.Evaluate(PasswordPolicy.Example).Warnings, w => w.Contains("data"));
+        Assert.DoesNotContain(PasswordStrength.Evaluate(PasswordPolicy.Example).Warnings, w => w.Contains("date"));
 
     [Fact]
     public void Long_mixed_password_is_very_strong()

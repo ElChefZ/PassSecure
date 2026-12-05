@@ -1,3 +1,4 @@
+using PassSecure2.Core.Localization;
 using System.Diagnostics;
 using System.IO;
 using System.Windows.Threading;
@@ -40,7 +41,6 @@ public sealed class TrayController : IDisposable
     private readonly Action _showMainWindow;
     private readonly Action _exit;
     private readonly WinForms.NotifyIcon _icon;
-    private readonly WinForms.ToolStripMenuItem _autoStartItem;
     private readonly DispatcherTimer _timer;
     private readonly Dictionary<string, Session> _open = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, DateTime> _snoozeUntilUtc = new(StringComparer.OrdinalIgnoreCase);
@@ -61,47 +61,24 @@ public sealed class TrayController : IDisposable
         _exit = exit;
         WinForms.WindowsFormsSynchronizationContext.AutoInstall = false; // quem manda na thread é o WPF
 
-        _autoStartItem = new WinForms.ToolStripMenuItem("Iniciar com o Windows") { CheckOnClick = true, Checked = AutoStart };
-        _autoStartItem.Click += (_, _) =>
-        {
-            try { AutoStart = _autoStartItem.Checked; }
-            catch (Exception ex) { _autoStartItem.Checked = AutoStart; Balloon("Não foi possível alterar: " + ex.Message, true); }
-        };
-
         // Se o PC desligar de repente com uma pasta aberta, ela só é trancada quando o app voltar a rodar:
         // por isso ele passa a iniciar junto com o Windows (dá para desligar no menu).
         if (!_settings.AutoStartInitialized)
         {
-            try { AutoStart = true; _autoStartItem.Checked = true; }
+            try { AutoStart = true; }
             catch (Exception) { }
             _settings.AutoStartInitialized = true;
             _settings.Save();
         }
 
-        var forceItem = new WinForms.ToolStripMenuItem("Ao trancar, fechar programas que estiverem usando os arquivos")
-            { CheckOnClick = true, Checked = _settings.ForceCloseOnLock };
-        forceItem.Click += (_, _) => { _settings.ForceCloseOnLock = forceItem.Checked; _settings.Save(); };
-
-        var titleItem = new WinForms.ToolStripMenuItem("Fechar também pelo título da janela (menos preciso)")
-            { CheckOnClick = true, Checked = _settings.CloseByWindowTitle };
-        titleItem.Click += (_, _) => { _settings.CloseByWindowTitle = titleItem.Checked; _settings.Save(); };
-
-        var menu = new WinForms.ContextMenuStrip();
-        menu.Items.Add("Abrir o PassSecure", null, (_, _) => _showMainWindow());
-        menu.Items.Add("Trancar todas as pastas agora", null, (_, _) => LockAllNow());
-        menu.Items.Add(forceItem);
-        menu.Items.Add(titleItem);
-        menu.Items.Add(_autoStartItem);
-        menu.Items.Add(new WinForms.ToolStripSeparator());
-        menu.Items.Add("Sair", null, async (_, _) => await ExitAsync());
-
         _icon = new WinForms.NotifyIcon
         {
             Icon = LoadTrayIcon(),
-            Text = "PassSecure - vigiando as pastas protegidas",
-            ContextMenuStrip = menu,
+            Text = L.T("PassSecure - vigiando as pastas protegidas"),
+            ContextMenuStrip = BuildMenu(),
             Visible = true,
         };
+        L.Changed += OnLanguageChanged;
         _icon.DoubleClick += (_, _) => _showMainWindow();
 
         _timer = new DispatcherTimer { Interval = PollInterval };
@@ -118,6 +95,60 @@ public sealed class TrayController : IDisposable
         foreach (var folder in _registry.All())
             if (Directory.Exists(folder) && _service.IsProtected(folder))
                 _ = SealAsync(folder, TimeSpan.Zero, closing: true);
+    }
+
+    /// <summary>Menu da bandeja no idioma atual (refeito quando o idioma muda).</summary>
+    private WinForms.ContextMenuStrip BuildMenu()
+    {
+        var autoStartItem = new WinForms.ToolStripMenuItem(L.T("Iniciar com o Windows")) { CheckOnClick = true, Checked = AutoStart };
+        autoStartItem.Click += (_, _) =>
+        {
+            try { AutoStart = autoStartItem.Checked; }
+            catch (Exception ex) { autoStartItem.Checked = AutoStart; Balloon(L.T("Não foi possível alterar: ") + ex.Message, true); }
+        };
+
+        var forceItem = new WinForms.ToolStripMenuItem(L.T("Ao trancar, fechar programas que estiverem usando os arquivos"))
+            { CheckOnClick = true, Checked = _settings.ForceCloseOnLock };
+        forceItem.Click += (_, _) => { _settings.ForceCloseOnLock = forceItem.Checked; _settings.Save(); };
+
+        var titleItem = new WinForms.ToolStripMenuItem(L.T("Fechar também pelo título da janela (menos preciso)"))
+            { CheckOnClick = true, Checked = _settings.CloseByWindowTitle };
+        titleItem.Click += (_, _) => { _settings.CloseByWindowTitle = titleItem.Checked; _settings.Save(); };
+
+        var languageItem = new WinForms.ToolStripMenuItem(L.T("Idioma"));
+        foreach (var (code, name) in L.Languages)
+        {
+            var item = new WinForms.ToolStripMenuItem(name) { Checked = code == L.Current };
+            item.Click += (_, _) => SetLanguage(code);
+            languageItem.DropDownItems.Add(item);
+        }
+
+        var menu = new WinForms.ContextMenuStrip();
+        menu.Items.Add(L.T("Abrir o PassSecure"), null, (_, _) => _showMainWindow());
+        menu.Items.Add(L.T("Trancar todas as pastas agora"), null, (_, _) => LockAllNow());
+        menu.Items.Add(forceItem);
+        menu.Items.Add(titleItem);
+        menu.Items.Add(autoStartItem);
+        menu.Items.Add(languageItem);
+        menu.Items.Add(new WinForms.ToolStripSeparator());
+        menu.Items.Add(L.T("Sair"), null, async (_, _) => await ExitAsync());
+        return menu;
+    }
+
+    /// <summary>Troca o idioma do app e guarda a escolha.</summary>
+    public void SetLanguage(string code)
+    {
+        _settings.Language = L.Normalize(code);
+        _settings.Save();
+        L.Set(_settings.Language);
+    }
+
+    private void OnLanguageChanged()
+    {
+        var old = _icon.ContextMenuStrip;
+        _icon.ContextMenuStrip = BuildMenu();
+        _icon.Text = L.T("PassSecure - vigiando as pastas protegidas");
+        old?.Dispose();
     }
 
     private void OnPowerModeChanged(object sender, PowerModeChangedEventArgs e)
@@ -183,7 +214,7 @@ public sealed class TrayController : IDisposable
     {
         if (_hiddenNoticeShown) return;
         _hiddenNoticeShown = true;
-        Balloon("O PassSecure2 continua na bandeja, vigiando as pastas protegidas. Para fechar de vez: botão direito no ícone > Sair.", false);
+        Balloon(L.T("O PassSecure2 continua na bandeja, vigiando as pastas protegidas. Para fechar de vez: botão direito no ícone > Sair."), false);
     }
 
     // ───────────── Vigia ─────────────
@@ -243,10 +274,8 @@ public sealed class TrayController : IDisposable
                 StateChanged?.Invoke();
                 if (dialog.Unverified > 0)
                     MessageDialog.Warn(null,
-                        $"{dialog.Unverified} arquivo(s) desta pasta não foram trancados por um aparelho seu. " +
-                        $"Eles foram separados na subpasta \"{FolderProtectionService.QuarantineFolder}\".\n\n" +
-                        "Se você não reconhece esses arquivos, não abra: alguém com acesso à pasta pode tê-los colocado ali.",
-                        "Arquivos de origem não confirmada");
+                        L.F("{0} arquivo(s) desta pasta não foram trancados por um aparelho seu. Eles foram separados na subpasta \"{1}\".\n\nSe você não reconhece esses arquivos, não abra: alguém com acesso à pasta pode tê-los colocado ali.", dialog.Unverified, FolderProtectionService.QuarantineFolder),
+                        L.T("Arquivos de origem não confirmada"));
             }
             else
             {
@@ -309,22 +338,22 @@ public sealed class TrayController : IDisposable
             if (!result.CanSeal)
             {
                 if (_warned.Add(folder))
-                    Balloon($"Há arquivos sem proteção em \"{Path.GetFileName(folder)}\". Abra a pasta uma vez com a senha para ativar a proteção automática.", true);
+                    Balloon(L.F("Há arquivos sem proteção em \"{0}\". Abra a pasta uma vez com a senha para ativar a proteção automática.", Path.GetFileName(folder)), true);
                 return;
             }
             changed |= result.Result.Sealed > 0;
             if (result.Result.Sealed > 0)
                 Balloon(closing
-                    ? $"Pasta \"{Path.GetFileName(folder)}\" trancada: {result.Result.Sealed} arquivo(s) protegido(s)."
-                    : $"{result.Result.Sealed} arquivo(s) novo(s) protegido(s) em \"{Path.GetFileName(folder)}\".", false);
+                    ? L.F("Pasta \"{0}\" trancada: {1} arquivo(s) protegido(s).", Path.GetFileName(folder), result.Result.Sealed)
+                    : L.F("{0} arquivo(s) novo(s) protegido(s) em \"{1}\".", result.Result.Sealed, Path.GetFileName(folder)), false);
             if (result.Closed.Count > 0)
-                Balloon($"Programa(s) fechado(s) para trancar a pasta: {string.Join(", ", result.Closed.Distinct())}.", true);
+                Balloon(L.F("Programa(s) fechado(s) para trancar a pasta: {0}.", string.Join(", ", result.Closed.Distinct())), true);
             if (closing && result.Result.Pending > 0)
-                Balloon($"{result.Result.Pending} arquivo(s) ainda em uso e não foi possível fechar o programa. Serão protegidos assim que forem liberados.", true);
+                Balloon(L.F("{0} arquivo(s) ainda em uso e não foi possível fechar o programa. Serão protegidos assim que forem liberados.", result.Result.Pending), true);
         }
         catch (Exception ex)
         {
-            if (_warned.Add(folder)) Balloon($"Não foi possível trancar \"{Path.GetFileName(folder)}\": {ex.Message}", true);
+            if (_warned.Add(folder)) Balloon(L.F("Não foi possível trancar \"{0}\": {1}", Path.GetFileName(folder), ex.Message), true);
         }
         finally
         {
@@ -392,6 +421,7 @@ public sealed class TrayController : IDisposable
 
     public void Dispose()
     {
+        L.Changed -= OnLanguageChanged;
         SystemEvents.PowerModeChanged -= OnPowerModeChanged;
         SystemEvents.SessionEnding -= OnSessionEnding;
         _timer.Stop();

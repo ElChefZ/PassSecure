@@ -1,3 +1,4 @@
+using PassSecure2.Core.Localization;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using PassSecure2.Core.About;
@@ -20,9 +21,9 @@ public partial class SupportWindow : Window
         if (clipboard != null)
         {
             await clipboard.SetTextAsync(address);
-            CopiedText.Text = "Endereço copiado.";
+            CopiedText.Text = L.T("Endereço copiado.");
         }
-        else CopiedText.Text = "Não foi possível copiar; selecione o endereço e use Ctrl+C.";
+        else CopiedText.Text = L.T("Não foi possível copiar; selecione o endereço e use Ctrl+C.");
         CopiedText.IsVisible = true;
     }
 

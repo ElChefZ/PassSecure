@@ -17,8 +17,12 @@
 **100% gratuito e de código aberto.** Sem anúncios, sem conta, sem assinatura, sem versão paga. Funciona totalmente offline e não envia nada para lugar nenhum.
 
 <p align="center">
-<img src="assets/screenshots/01-tela-inicial.png" alt="Tela principal do PassSecure" width="420">
-<img src="assets/screenshots/02-senha-muito-forte.png" alt="Criando a senha com o medidor de força" width="420">
+<img src="assets/screenshots/demo.gif" alt="Medidor de força do PassSecure indo de Weak a Very strong enquanto a senha é digitada" width="560">
+</p>
+
+<p align="center">
+<img src="assets/screenshots/01-main-window.png" alt="Tela principal do PassSecure" width="420">
+<img src="assets/screenshots/02-strength-meter.png" alt="Criando a senha com o medidor de força" width="420">
 </p>
 
 ## O que ele faz
@@ -31,6 +35,7 @@ Escolha uma pasta e crie uma senha. O PassSecure criptografa todos os arquivos d
 - **Desligar, suspender ou reiniciar** com a pasta aberta tranca antes.
 - **Programas usando um arquivo** (um documento aberto, por exemplo) recebem um pedido para fechar, para o arquivo poder ser trancado. O que não foi salvo neles se perde; dá para desligar essa opção.
 - **12 palavras de recuperação** abrem a pasta se você esquecer a senha. Elas aparecem uma única vez.
+- **English, Português e Español**: escolha o idioma no app (inglês por padrão).
 
 Quem copiar a pasta, ou ligar o seu PC por um pendrive, vê só arquivos de nome aleatório e conteúdo embaralhado.
 

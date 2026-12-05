@@ -1,16 +1,17 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:PassSecure2.Linux"
         xmlns:about="using:PassSecure2.Core.About"
         x:Class="PassSecure2.Linux.SupportWindow"
-        Title="Apoiar o projeto" Width="580" SizeToContent="Height" CanResize="False"
+        Title="{l:T 'Apoiar o projeto'}" Width="580" SizeToContent="Height" CanResize="False"
         WindowStartupLocation="CenterOwner" Icon="/Assets/passsecure.png">
     <StackPanel Margin="24,22,24,22">
         <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,0,0,6">
             <PathIcon Data="{StaticResource IconHeart}" Foreground="{StaticResource PsDangerBrush}" Width="22" Height="22"/>
-            <TextBlock Text="Apoiar o projeto" Classes="title" VerticalAlignment="Center"/>
+            <TextBlock Text="{l:T 'Apoiar o projeto'}" Classes="title" VerticalAlignment="Center"/>
         </StackPanel>
         <TextBlock Classes="body" TextWrapping="Wrap" Margin="0,0,0,16"
-                   Text="O PassSecure é gratuito e de código aberto. Se ele protege os seus arquivos, uma doação ajuda a manter o desenvolvimento. Obrigado!"/>
+                   Text="{l:T 'O PassSecure é gratuito e de código aberto. Se ele protege os seus arquivos, uma doação ajuda a manter o desenvolvimento. Obrigado!'}"/>
 
         <ItemsControl x:Name="CoinList">
             <ItemsControl.ItemTemplate>
@@ -25,7 +26,7 @@
                                 <Button DockPanel.Dock="Right" Margin="8,0,0,0" Click="Copy_Click" Tag="{Binding Address}">
                                     <StackPanel Orientation="Horizontal" Spacing="8">
                                         <PathIcon Data="{StaticResource IconCopy}"/>
-                                        <TextBlock Text="Copiar"/>
+                                        <TextBlock Text="{l:T 'Copiar'}"/>
                                     </StackPanel>
                                 </Button>
                                 <TextBox Text="{Binding Address, Mode=OneWay}" IsReadOnly="True" FontFamily="monospace" VerticalContentAlignment="Center"/>
@@ -37,12 +38,12 @@
         </ItemsControl>
 
         <TextBlock Classes="hint" TextWrapping="Wrap" Margin="0,2,0,16"
-                   Text="Envie cada moeda só para o endereço e a rede dela. Doação é opcional: o app continua completo e gratuito."/>
+                   Text="{l:T 'Envie cada moeda só para o endereço e a rede dela. Doação é opcional: o app continua completo e gratuito.'}"/>
         <TextBlock x:Name="CopiedText" Classes="hint" Foreground="{StaticResource PsSuccessBrush}" Margin="0,0,0,8" IsVisible="False"/>
 
         <DockPanel>
-            <Button DockPanel.Dock="Right" Classes="primary" Content="Fechar" IsCancel="True" IsDefault="True" Click="Close_Click"/>
-            <Button Classes="ghost" Content="Página do projeto no GitHub" HorizontalAlignment="Left" Click="Repo_Click"/>
+            <Button DockPanel.Dock="Right" Classes="primary" Content="{l:T 'Fechar'}" IsCancel="True" IsDefault="True" Click="Close_Click"/>
+            <Button Classes="ghost" Content="{l:T 'Página do projeto no GitHub'}" HorizontalAlignment="Left" Click="Repo_Click"/>
         </DockPanel>
     </StackPanel>
 </Window>

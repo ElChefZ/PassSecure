@@ -1,3 +1,4 @@
+using PassSecure2.Core.Localization;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Interop;
@@ -41,21 +42,14 @@ public partial class App : Application
             var service = new FolderProtectionService(identity, audit);
             var registry = new FolderRegistry(store.Directory);
             var settings = AppSettings.Load(store.Directory);
+            L.Set(settings.Language); // inglês por padrão
 
-            var main = new MainWindow(service, audit, registry);
-            MainWindow = main;
-            var handle = new WindowInteropHelper(main).EnsureHandle(); // existe mesmo com a janela escondida: é ela que recebe o aviso de desligamento
+            _service = service; _audit = audit; _registry = registry;
             var tray = new TrayController(service, registry, settings, ShowMain, ExitApp);
-            main.Tray = tray;
-            main.Closing += (_, args) =>
-            {
-                if (_exiting) return;
-                args.Cancel = true;
-                main.Hide();
-                tray.NotifyHidden();
-            };
-            _main = main;
             _tray = tray;
+            var main = CreateMain();
+            new WindowInteropHelper(main).EnsureHandle(); // existe mesmo com a janela escondida: é ela que recebe o aviso de desligamento
+            L.Changed += () => Dispatcher.BeginInvoke(new Action(RecreateMain));
 
             var showSignal = new EventWaitHandle(false, EventResetMode.AutoReset, ShowSignalName);
             _showSignal = showSignal;
@@ -71,7 +65,8 @@ public partial class App : Application
             // Desligar / reiniciar / sair da conta: segura o Windows até as pastas abertas serem trancadas.
             SessionEnding += (_, _) =>
             {
-                ShutdownBlockReasonCreate(handle, "Trancando as pastas protegidas...");
+                var handle = new WindowInteropHelper(_main!).EnsureHandle();
+                ShutdownBlockReasonCreate(handle, L.T("Trancando as pastas protegidas..."));
                 try { tray.SealOpenFoldersNow(final: true); }
                 finally { ShutdownBlockReasonDestroy(handle); }
             };
@@ -86,7 +81,7 @@ public partial class App : Application
         }
         catch (Exception ex)
         {
-            MessageBox.Show($"Não foi possível iniciar o PassSecure:\n{ex.Message}", "PassSecure", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(L.F("Não foi possível iniciar o PassSecure:\n{0}", ex.Message), "PassSecure", MessageBoxButton.OK, MessageBoxImage.Error);
             Shutdown(1);
         }
     }
@@ -98,6 +93,46 @@ public partial class App : Application
     [DllImport("user32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static extern bool ShutdownBlockReasonDestroy(IntPtr hWnd);
+
+    private FolderProtectionService? _service;
+    private AuditLog? _audit;
+    private FolderRegistry? _registry;
+
+    private MainWindow CreateMain()
+    {
+        var main = new MainWindow(_service!, _audit!, _registry!) { Tray = _tray };
+        main.Closing += (_, args) =>
+        {
+            if (_exiting || !ReferenceEquals(main, _main)) return;
+            args.Cancel = true;
+            main.Hide();
+            _tray?.NotifyHidden();
+        };
+        MainWindow = main;
+        _main = main;
+        return main;
+    }
+
+    /// <summary>Idioma trocado: abre uma janela nova no idioma escolhido, no lugar da antiga, mantendo a pasta.</summary>
+    private void RecreateMain()
+    {
+        if (_main == null || _exiting) return;
+        var old = _main;
+        bool visible = old.IsVisible;
+        var folder = old.SelectedFolder;
+        var position = (old.Left, old.Top);
+        old.Detach();
+        var main = CreateMain();
+        if (!string.IsNullOrEmpty(folder)) main.SelectedFolder = folder;
+        if (visible)
+        {
+            main.WindowStartupLocation = WindowStartupLocation.Manual;
+            (main.Left, main.Top) = position;
+            main.Show();
+            main.Activate();
+        }
+        old.Close();
+    }
 
     private void ShowMain()
     {

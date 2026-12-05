@@ -1,3 +1,4 @@
+using PassSecure2.Core.Localization;
 using System.Diagnostics;
 using System.Runtime.Versioning;
 using System.Security.Cryptography;
@@ -33,7 +34,7 @@ public sealed class SecretServiceProtector : ISecretProtector
 
     public byte[] Unprotect(byte[] data)
     {
-        if (data.Length < NonceSize + TagSize) throw new CryptographicException("Identidade do aparelho corrompida.");
+        if (data.Length < NonceSize + TagSize) throw new CryptographicException(L.T("Identidade do aparelho corrompida."));
         var key = LoadKey() ?? throw new CryptographicException(
             "A chave do aparelho não está no chaveiro do sistema. Sem ela não dá para abrir a identidade guardada.");
         try
@@ -57,14 +58,14 @@ public sealed class SecretServiceProtector : ISecretProtector
         if (code != 0)
         {
             CryptographicOperations.ZeroMemory(key);
-            throw new PlatformNotSupportedException("Não foi possível guardar a chave no chaveiro do sistema (secret-tool): " + error.Trim());
+            throw new PlatformNotSupportedException(L.T("Não foi possível guardar a chave no chaveiro do sistema (secret-tool):") + " " + error.Trim());
         }
         // Confere que ficou guardada mesmo, antes de usar.
         var check = LoadKey();
         if (check == null || !CryptographicOperations.FixedTimeEquals(check, key))
         {
             CryptographicOperations.ZeroMemory(key);
-            throw new PlatformNotSupportedException("O chaveiro do sistema não devolveu a chave que acabou de guardar.");
+            throw new PlatformNotSupportedException(L.T("O chaveiro do sistema não devolveu a chave que acabou de guardar."));
         }
         CryptographicOperations.ZeroMemory(check);
         return key;
@@ -96,7 +97,7 @@ public sealed class SecretServiceProtector : ISecretProtector
         try { process = Process.Start(psi) ?? throw new InvalidOperationException(); }
         catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException)
         {
-            throw new PlatformNotSupportedException("O secret-tool (pacote libsecret) não foi encontrado. Instale com: sudo pacman -S libsecret");
+            throw new PlatformNotSupportedException(L.T("O secret-tool (pacote libsecret) não foi encontrado. Instale com: sudo pacman -S libsecret"));
         }
         using (process)
         {
@@ -108,7 +109,7 @@ public sealed class SecretServiceProtector : ISecretProtector
             if (!process.WaitForExit(120_000))
             {
                 try { process.Kill(true); } catch (Exception) { }
-                return (-1, "", "tempo esgotado esperando o chaveiro");
+                return (-1, "", L.T("tempo esgotado esperando o chaveiro"));
             }
             return (process.ExitCode, output.Result, error.Result);
         }

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Instala o PassSecure para o usuário atual no Omarchy (nada vai para fora da sua pasta pessoal, sem sudo).
+# Installs PassSecure for the current user on Omarchy (everything stays in your home folder, no sudo).
 set -euo pipefail
 cd "$(dirname "$0")"
 BIN="$HOME/.local/bin/passsecure"
@@ -8,11 +8,11 @@ ICON_DIR="$HOME/.local/share/icons/hicolor/512x512/apps"
 NAUTILUS_EXT="$HOME/.local/share/nautilus-python/extensions"
 HYPR="$HOME/.config/hypr"
 
-[ -x publish/PassSecure ] || { echo "Rode antes ./linux/build.sh"; exit 1; }
+[ -x publish/PassSecure ] || { echo "Run bash linux/build.sh first."; exit 1; }
 
 # Se estiver rodando, sai pelo próprio app (tranca as pastas abertas antes).
 if pgrep -x -r D,R,S,T "passsecure|PassSecure" >/dev/null 2>&1; then
-  echo "O PassSecure está rodando. Clique no ícone dele na bandeja > Sair, e rode este script de novo."
+  echo "PassSecure is running. Quit it from its tray icon (Exit), then run this script again."
   exit 1
 fi
 
@@ -36,9 +36,9 @@ if [ -f "$HYPR/hyprland.lua" ]; then
     printf '\n-- PassSecure: janelas flutuantes (removido pelo uninstall.sh)\npcall(require, "hypr.passsecure")\n' >> "$HYPR/hyprland.lua"
   fi
 else
-  echo "Aviso: ~/.config/hypr/hyprland.lua não encontrado; regra de janela não instalada."
+  echo "Note: ~/.config/hypr/hyprland.lua not found; window rule not installed."
 fi
 
 nautilus -q >/dev/null 2>&1 || true   # recarrega o Nautilus para ele ver a extensão
-echo "Instalado em $BIN."
-echo "Abra pelo menu de aplicativos (PassSecure) ou rode: passsecure"
+echo "Installed to $BIN."
+echo "Open it from the app launcher (PassSecure) or run: passsecure"

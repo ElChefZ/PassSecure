@@ -1,3 +1,4 @@
+using PassSecure2.Core.Localization;
 using System.Diagnostics;
 
 namespace PassSecure2.Linux;
@@ -28,7 +29,7 @@ internal sealed class SessionGuard : IDisposable
         try
         {
             var psi = new ProcessStartInfo("systemd-inhibit") { UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true };
-            foreach (var a in new[] { "--what=sleep:shutdown", "--mode=delay", "--who=PassSecure", "--why=Trancando as pastas protegidas", "sleep", "infinity" })
+            foreach (var a in new[] { "--what=sleep:shutdown", "--mode=delay", "--who=PassSecure", "--why=PassSecure is locking protected folders", "sleep", "infinity" })
                 psi.ArgumentList.Add(a);
             _inhibitor = Process.Start(psi);
         }

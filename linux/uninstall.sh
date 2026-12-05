@@ -4,7 +4,7 @@
 set -euo pipefail
 HYPR="$HOME/.config/hypr"
 if pgrep -x -r D,R,S,T "passsecure|PassSecure" >/dev/null 2>&1; then
-  echo "Feche o PassSecure pela bandeja (Sair) antes, para ele trancar as pastas abertas."
+  echo "Quit PassSecure from the tray (Exit) first, so it locks any open folders."
   exit 1
 fi
 rm -f "$HOME/.local/bin/passsecure" \
@@ -19,4 +19,4 @@ if [ -f "$HYPR/autostart.lua" ]; then
   sed -i '/-- PassSecure: iniciar com o sistema/d' "$HYPR/autostart.lua"
 fi
 nautilus -q >/dev/null 2>&1 || true
-echo "PassSecure removido. Pastas protegidas e a identidade do aparelho foram mantidas."
+echo "PassSecure removed. Protected folders and the device identity were kept."
