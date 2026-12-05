@@ -94,21 +94,21 @@ Tempo para testar **todas** as combinações, com as configurações padrão de 
 
 | Senha | **PassSecure** | VeraCrypt | Cryptomator | ZIP (AES) |
 |---|---|---|---|---|
-| 10 milhões de senhas mais comuns | ~2 dias* | ~33 minutos | ~42 minutos | menos de 1 segundo |
-| 8 letras/números aleatórios | ~140 mil anos | ~1.400 anos | ~1.700 anos | ~7 meses |
+| 10 milhões de senhas mais comuns | 🚫 não aceita | ~33 minutos | ~42 minutos | menos de 1 segundo |
+| 8 letras/números aleatórios | 🚫 não aceita | ~1.400 anos | ~1.700 anos | ~7 meses |
 | Mínimo do PassSecure (12 letras + 6 números aleatórios) | **~60 trilhões de anos** | ~600 bilhões de anos | ~760 bilhões de anos | ~250 milhões de anos |
 
 **Um servidor de data center com 8× NVIDIA H200** (141 GB cada)
 
 | Senha | **PassSecure** | VeraCrypt | Cryptomator | ZIP (AES) |
 |---|---|---|---|---|
-| 10 milhões de senhas mais comuns | ~3 horas* | ~4 minutos | ~2 minutos | menos de 1 segundo |
-| 8 letras/números aleatórios | ~7 mil anos | ~170 anos | ~80 anos | ~25 dias |
+| 10 milhões de senhas mais comuns | 🚫 não aceita | ~4 minutos | ~2 minutos | menos de 1 segundo |
+| 8 letras/números aleatórios | 🚫 não aceita | ~170 anos | ~80 anos | ~25 dias |
 | Mínimo do PassSecure (12 letras + 6 números aleatórios) | **~3 trilhões de anos** | ~76 bilhões de anos | ~35 bilhões de anos | ~30 milhões de anos |
 
 As 12 palavras de recuperação (1154¹² ≈ 5,6 × 10³⁶ combinações) estão além de qualquer computador, hoje ou no futuro.
 
-\* O PassSecure nem aceita senhas tão curtas e óbvias (18+ caracteres, 12 letras + 6 números, sem sequências, aviso para datas). O universo tem cerca de 14 bilhões de anos.
+🚫 **O PassSecure não aceita essas senhas.** Ele exige no mínimo 18 caracteres (12 letras + 6 números), bloqueia sequências e blocos repetidos e avisa sobre datas. Os outros apps aceitam. O universo tem cerca de 14 bilhões de anos.
 
 ## O que é pós-quântico aqui (e o que não é)
 

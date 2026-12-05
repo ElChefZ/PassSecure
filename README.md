@@ -94,21 +94,21 @@ Time to try **every** combination, with each app's default settings. These are A
 
 | Password | **PassSecure** | VeraCrypt | Cryptomator | ZIP (AES) |
 |---|---|---|---|---|
-| 10 million most common passwords | ~2 days* | ~33 minutes | ~42 minutes | under 1 second |
-| 8 random letters/digits | ~140,000 years | ~1,400 years | ~1,700 years | ~7 months |
+| 10 million most common passwords | 🚫 not accepted | ~33 minutes | ~42 minutes | under 1 second |
+| 8 random letters/digits | 🚫 not accepted | ~1,400 years | ~1,700 years | ~7 months |
 | PassSecure minimum (12 random letters + 6 digits) | **~60 trillion years** | ~600 billion years | ~760 billion years | ~250 million years |
 
 **A data-center server with 8× NVIDIA H200** (141 GB each)
 
 | Password | **PassSecure** | VeraCrypt | Cryptomator | ZIP (AES) |
 |---|---|---|---|---|
-| 10 million most common passwords | ~3 hours* | ~4 minutes | ~2 minutes | under 1 second |
-| 8 random letters/digits | ~7,000 years | ~170 years | ~80 years | ~25 days |
+| 10 million most common passwords | 🚫 not accepted | ~4 minutes | ~2 minutes | under 1 second |
+| 8 random letters/digits | 🚫 not accepted | ~170 years | ~80 years | ~25 days |
 | PassSecure minimum (12 random letters + 6 digits) | **~3 trillion years** | ~76 billion years | ~35 billion years | ~30 million years |
 
 The 12 recovery words (1154¹² ≈ 5.6 × 10³⁶ combinations) are beyond any computer, today or in the future.
 
-\* PassSecure refuses passwords this short and obvious anyway (18+ characters, 12 letters + 6 digits, no sequences, a warning for dates). The universe is about 14 billion years old.
+🚫 **PassSecure doesn't accept these passwords.** It requires at least 18 characters (12 letters + 6 digits), blocks sequences and repeated blocks, and warns about dates. The other apps accept them. The universe is about 14 billion years old.
 
 ## What is post-quantum here (and what isn't)
 

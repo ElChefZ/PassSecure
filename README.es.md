@@ -94,21 +94,21 @@ Tiempo para probar **todas** las combinaciones, con la configuración por defect
 
 | Contraseña | **PassSecure** | VeraCrypt | Cryptomator | ZIP (AES) |
 |---|---|---|---|---|
-| 10 millones de contraseñas más comunes | ~2 días* | ~33 minutos | ~42 minutos | menos de 1 segundo |
-| 8 letras/números aleatorios | ~140.000 años | ~1.400 años | ~1.700 años | ~7 meses |
+| 10 millones de contraseñas más comunes | 🚫 no la acepta | ~33 minutos | ~42 minutos | menos de 1 segundo |
+| 8 letras/números aleatorios | 🚫 no la acepta | ~1.400 años | ~1.700 años | ~7 meses |
 | Mínimo de PassSecure (12 letras + 6 números aleatorios) | **~60 billones de años** | ~600.000 millones de años | ~760.000 millones de años | ~250 millones de años |
 
 **Un servidor de centro de datos con 8× NVIDIA H200** (141 GB cada una)
 
 | Contraseña | **PassSecure** | VeraCrypt | Cryptomator | ZIP (AES) |
 |---|---|---|---|---|
-| 10 millones de contraseñas más comunes | ~3 horas* | ~4 minutos | ~2 minutos | menos de 1 segundo |
-| 8 letras/números aleatorios | ~7.000 años | ~170 años | ~80 años | ~25 días |
+| 10 millones de contraseñas más comunes | 🚫 no la acepta | ~4 minutos | ~2 minutos | menos de 1 segundo |
+| 8 letras/números aleatorios | 🚫 no la acepta | ~170 años | ~80 años | ~25 días |
 | Mínimo de PassSecure (12 letras + 6 números aleatorios) | **~3 billones de años** | ~76.000 millones de años | ~35.000 millones de años | ~30 millones de años |
 
 Las 12 palabras de recuperación (1154¹² ≈ 5,6 × 10³⁶ combinaciones) están fuera del alcance de cualquier ordenador, hoy o en el futuro.
 
-\* PassSecure ni siquiera acepta contraseñas tan cortas y obvias (18+ caracteres, 12 letras + 6 números, sin secuencias, aviso para fechas). El universo tiene unos 14.000 millones de años.
+🚫 **PassSecure no acepta estas contraseñas.** Exige al menos 18 caracteres (12 letras + 6 números), bloquea secuencias y bloques repetidos y avisa sobre fechas. Las otras apps sí las aceptan. El universo tiene unos 14.000 millones de años.
 
 ## Qué es poscuántico aquí (y qué no)
 
