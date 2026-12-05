@@ -88,18 +88,27 @@ VeraCrypt e Cryptomator são excelentes e auditados; o PassSecure troca o drive 
 
 ## Quanto tempo levaria para quebrar?
 
-Tempo para testar **todas** as combinações num único processador de 16 núcleos (a máquina de teste onde medimos os quatro apps), com as configurações padrão de cada app:
+Tempo para testar **todas** as combinações, com as configurações padrão de cada app. São estimativas feitas por IA a partir de benchmarks públicos e da velocidade de memória de cada placa, então os números reais podem variar.
+
+**Uma NVIDIA RTX 5090** (a placa de vídeo comum mais forte, 32 GB)
 
 | Senha | **PassSecure** | VeraCrypt | Cryptomator | ZIP (AES) |
 |---|---|---|---|---|
-| 10 milhões de senhas mais comuns | ~6 dias* | ~40 horas | ~12 horas | ~2 minutos |
-| 8 letras/números aleatórios | ~360 mil anos | ~99 mil anos | ~31 mil anos | ~81 anos |
-| Mínimo do PassSecure (12 letras + 6 números aleatórios) | **~160 trilhões de anos** | ~43 trilhões de anos | ~14 trilhões de anos | ~35 bilhões de anos |
-| 12 palavras de recuperação (1154¹² ≈ 5,6 × 10³⁶) | muito além de qualquer computador | — | — | — |
+| 10 milhões de senhas mais comuns | ~2 dias* | ~33 minutos | ~42 minutos | menos de 1 segundo |
+| 8 letras/números aleatórios | ~140 mil anos | ~1.400 anos | ~1.700 anos | ~7 meses |
+| Mínimo do PassSecure (12 letras + 6 números aleatórios) | **~60 trilhões de anos** | ~600 bilhões de anos | ~760 bilhões de anos | ~250 milhões de anos |
+
+**Um servidor de data center com 8× NVIDIA H200** (141 GB cada)
+
+| Senha | **PassSecure** | VeraCrypt | Cryptomator | ZIP (AES) |
+|---|---|---|---|---|
+| 10 milhões de senhas mais comuns | ~3 horas* | ~4 minutos | ~2 minutos | menos de 1 segundo |
+| 8 letras/números aleatórios | ~7 mil anos | ~170 anos | ~80 anos | ~25 dias |
+| Mínimo do PassSecure (12 letras + 6 números aleatórios) | **~3 trilhões de anos** | ~76 bilhões de anos | ~35 bilhões de anos | ~30 milhões de anos |
+
+As 12 palavras de recuperação (1154¹² ≈ 5,6 × 10³⁶ combinações) estão além de qualquer computador, hoje ou no futuro.
 
 \* O PassSecure nem aceita senhas tão curtas e óbvias (18+ caracteres, 12 letras + 6 números, sem sequências, aviso para datas). O universo tem cerca de 14 bilhões de anos.
-
-Atacantes usam placas de vídeo, não processadores. Isso deixa o PBKDF2 (VeraCrypt, ZIP) milhares de vezes mais rápido de atacar, enquanto o Argon2id com 1 GB por tentativa quase não acelera: uma placa de 24 GB só testa umas 20 senhas ao mesmo tempo. Então a diferença real é maior do que a tabela mostra. O ponto fraco é sempre uma senha previsível.
 
 ## O que é pós-quântico aqui (e o que não é)
 

@@ -88,18 +88,27 @@ VeraCrypt and Cryptomator are excellent and audited; PassSecure trades a virtual
 
 ## How long would it take to crack?
 
-Time to try **every** combination on a single 16-core CPU (the test machine we benchmarked all four apps on), using each app's default settings:
+Time to try **every** combination, with each app's default settings. These are AI estimates based on public benchmarks and each card's memory speed, so real numbers can vary.
+
+**One NVIDIA RTX 5090** (the strongest consumer graphics card, 32 GB)
 
 | Password | **PassSecure** | VeraCrypt | Cryptomator | ZIP (AES) |
 |---|---|---|---|---|
-| 10 million most common passwords | ~6 days* | ~40 hours | ~12 hours | ~2 minutes |
-| 8 random letters/digits | ~360,000 years | ~99,000 years | ~31,000 years | ~81 years |
-| PassSecure minimum (12 random letters + 6 digits) | **~160 trillion years** | ~43 trillion years | ~14 trillion years | ~35 billion years |
-| 12 recovery words (1154¹² ≈ 5.6 × 10³⁶) | far beyond any computer | — | — | — |
+| 10 million most common passwords | ~2 days* | ~33 minutes | ~42 minutes | under 1 second |
+| 8 random letters/digits | ~140,000 years | ~1,400 years | ~1,700 years | ~7 months |
+| PassSecure minimum (12 random letters + 6 digits) | **~60 trillion years** | ~600 billion years | ~760 billion years | ~250 million years |
+
+**A data-center server with 8× NVIDIA H200** (141 GB each)
+
+| Password | **PassSecure** | VeraCrypt | Cryptomator | ZIP (AES) |
+|---|---|---|---|---|
+| 10 million most common passwords | ~3 hours* | ~4 minutes | ~2 minutes | under 1 second |
+| 8 random letters/digits | ~7,000 years | ~170 years | ~80 years | ~25 days |
+| PassSecure minimum (12 random letters + 6 digits) | **~3 trillion years** | ~76 billion years | ~35 billion years | ~30 million years |
+
+The 12 recovery words (1154¹² ≈ 5.6 × 10³⁶ combinations) are beyond any computer, today or in the future.
 
 \* PassSecure refuses passwords this short and obvious anyway (18+ characters, 12 letters + 6 digits, no sequences, a warning for dates). The universe is about 14 billion years old.
-
-Attackers use graphics cards, not CPUs. That makes PBKDF2 (VeraCrypt, ZIP) thousands of times faster to attack, while Argon2id with 1 GB per guess barely speeds up: a 24 GB card fits only about 20 guesses at a time. So the real gap is wider than the table shows. The weak point is always a predictable password.
 
 ## What is post-quantum here (and what isn't)
 
