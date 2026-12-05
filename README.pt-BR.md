@@ -17,12 +17,9 @@
 **100% gratuito e de código aberto.** Sem anúncios, sem conta, sem assinatura, sem versão paga. Funciona totalmente offline e não envia nada para lugar nenhum.
 
 <p align="center">
-<img src="assets/screenshots/demo.gif" alt="Medidor de força do PassSecure indo de Weak a Very strong enquanto a senha é digitada" width="560">
-</p>
-
-<p align="center">
-<img src="assets/screenshots/01-main-window.png" alt="Tela principal do PassSecure" width="420">
-<img src="assets/screenshots/02-strength-meter.png" alt="Criando a senha com o medidor de força" width="420">
+<img src="assets/screenshots/01-main-window.png" alt="Tela principal do PassSecure" width="32%">
+<img src="assets/screenshots/demo.gif" alt="Medidor de força do PassSecure indo de Weak a Very strong enquanto a senha é digitada" width="32%">
+<img src="assets/screenshots/02-strength-meter.png" alt="Criando a senha com o medidor de força" width="32%">
 </p>
 
 ## O que ele faz

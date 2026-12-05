@@ -17,12 +17,9 @@
 **100% gratuito y de código abierto.** Sin anuncios, sin cuenta, sin suscripción, sin versión de pago. Funciona totalmente sin conexión y no envía nada a ningún sitio.
 
 <p align="center">
-<img src="assets/screenshots/demo.gif" alt="Medidor de fuerza de PassSecure pasando de Weak a Very strong al escribir" width="560">
-</p>
-
-<p align="center">
-<img src="assets/screenshots/01-main-window.png" alt="Ventana principal de PassSecure" width="420">
-<img src="assets/screenshots/02-strength-meter.png" alt="Creando la contraseña con el medidor de fuerza" width="420">
+<img src="assets/screenshots/01-main-window.png" alt="Ventana principal de PassSecure" width="32%">
+<img src="assets/screenshots/demo.gif" alt="Medidor de fuerza de PassSecure pasando de Weak a Very strong al escribir" width="32%">
+<img src="assets/screenshots/02-strength-meter.png" alt="Creando la contraseña con el medidor de fuerza" width="32%">
 </p>
 
 ## Qué hace

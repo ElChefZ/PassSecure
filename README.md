@@ -17,12 +17,9 @@
 **100% free and open source.** No ads, no account, no subscription, no paid tier. It works fully offline and sends nothing anywhere.
 
 <p align="center">
-<img src="assets/screenshots/demo.gif" alt="PassSecure strength meter going from Weak to Very strong while typing" width="560">
-</p>
-
-<p align="center">
-<img src="assets/screenshots/01-main-window.png" alt="PassSecure main window" width="420">
-<img src="assets/screenshots/02-strength-meter.png" alt="Creating a password with the strength meter" width="420">
+<img src="assets/screenshots/01-main-window.png" alt="PassSecure main window" width="32%">
+<img src="assets/screenshots/demo.gif" alt="PassSecure strength meter going from Weak to Very strong while typing" width="32%">
+<img src="assets/screenshots/02-strength-meter.png" alt="Creating a password with the strength meter" width="32%">
 </p>
 
 ## What it does
