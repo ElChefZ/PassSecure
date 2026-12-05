@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=PassSecure
+GenericName=Pastas com senha
+Comment=Protege pastas com senha e criptografia
+Exec=@BIN@
+Icon=passsecure
+Terminal=false
+Categories=Utility;Security;
+Keywords=senha;pasta;criptografia;password;folder;encrypt;
+StartupWMClass=PassSecure

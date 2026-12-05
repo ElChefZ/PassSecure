@@ -1,0 +1,21 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="PassSecure2.Linux.MessageDialog"
+        Title="PassSecure" Width="480" SizeToContent="Height" CanResize="False"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False" Icon="/Assets/passsecure.png">
+    <StackPanel Margin="24,22,24,20">
+        <DockPanel Margin="0,0,0,22">
+            <Border x:Name="Badge" Classes="badge" DockPanel.Dock="Left" Background="{StaticResource PsAccentSoftBrush}">
+                <PathIcon x:Name="BadgeIcon" Data="{StaticResource IconShieldCheck}" Foreground="{StaticResource PsAccentBrush}"/>
+            </Border>
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock x:Name="TitleText" Classes="title"/>
+                <TextBlock x:Name="MessageText" Classes="body" Margin="0,5,0,0"/>
+            </StackPanel>
+        </DockPanel>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+            <Button x:Name="CancelButton" Content="Cancelar" IsCancel="True" Click="Cancel_Click"/>
+            <Button x:Name="OkButton" Classes="primary" Content="OK" IsDefault="True" Click="Ok_Click"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

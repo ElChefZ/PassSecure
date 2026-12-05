@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Version>0.9.0-beta</Version>
+    <Authors>ElChefZ</Authors>
+    <Product>PassSecure</Product>
+    <Copyright>Copyright 2026 ElChefZ</Copyright>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <!-- Trava as versões exatas de todas as dependências (packages.lock.json) -->
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>PassSecure2.App</RootNamespace>
+    <AssemblyName>PassSecure2</AssemblyName>
+    <ApplicationIcon>Assets\passsecure.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Windows Forms entra só pelo ícone da bandeja; sem os usings globais para não confundir com os tipos do WPF. -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Ícone e fonte da marca (Red Hat Display, OFL) embutidos no .exe -->
+    <Resource Include="Assets\passsecure.ico" />
+    <Resource Include="Fonts\*.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PassSecure2.Core\PassSecure2.Core.csproj" />
+  </ItemGroup>
+</Project>

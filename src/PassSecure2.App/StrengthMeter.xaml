@@ -1,0 +1,21 @@
+<UserControl x:Class="PassSecure2.App.StrengthMeter"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Barra de força de 4 segmentos + avisos (data, padrão repetido). Só orienta; quem bloqueia é o PasswordPolicy. -->
+    <StackPanel>
+        <Grid Margin="0,0,0,4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Border x:Name="Bar0" Grid.Column="0" Height="4" CornerRadius="2" Margin="0,0,4,0" Background="{StaticResource NeutralSoftBrush}"/>
+            <Border x:Name="Bar1" Grid.Column="1" Height="4" CornerRadius="2" Margin="0,0,4,0" Background="{StaticResource NeutralSoftBrush}"/>
+            <Border x:Name="Bar2" Grid.Column="2" Height="4" CornerRadius="2" Margin="0,0,4,0" Background="{StaticResource NeutralSoftBrush}"/>
+            <Border x:Name="Bar3" Grid.Column="3" Height="4" CornerRadius="2" Background="{StaticResource NeutralSoftBrush}"/>
+            <TextBlock x:Name="StrengthText" Grid.Column="4" MinWidth="78" TextAlignment="Right" FontSize="12" FontWeight="SemiBold"
+                       Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+        </Grid>
+        <TextBlock x:Name="WarningText" Style="{StaticResource Hint}" Foreground="{StaticResource WarningBrush}"
+                   TextWrapping="Wrap" Visibility="Collapsed" Margin="0,2,0,4"/>
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,6 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="PassSecure2.Linux.PhraseInput">
+    <!-- Os 12 campos numerados são criados no código (PhraseInput.axaml.cs) -->
+    <UniformGrid x:Name="Fields" Columns="3" Margin="0,0,-8,0"/>
+</UserControl>

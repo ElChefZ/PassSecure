@@ -1,0 +1,22 @@
+bin/
+obj/
+.vs/
+*.user
+wordlist-source/
+build-log.txt
+vuln-log.txt
+linux/publish/
+linux/build-log.txt
+linux/vuln-log.txt
+publish/
+*.log
+# notas internas de desenvolvimento (não vão para o repositório)
+PROJECT_CONTEXT.md
+AUDITORIA-SEGURANCA.md
+linux/PROMPT-TESTES.md
+linux/TESTES.md
+linux/vm-monitor.sh
+release/
+linux/PROMPT-RELEASE.md
+linux/PARA-VM.md
+linux/PARA-WINDOWS.md

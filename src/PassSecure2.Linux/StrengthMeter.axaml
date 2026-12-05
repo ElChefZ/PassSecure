@@ -1,0 +1,17 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="PassSecure2.Linux.StrengthMeter">
+    <!-- Barra de força de 4 segmentos + avisos (data, padrão repetido). Só orienta; quem bloqueia é o PasswordPolicy. -->
+    <StackPanel>
+        <Grid ColumnDefinitions="*,*,*,*,Auto" Margin="0,0,0,4">
+            <Border x:Name="Bar0" Grid.Column="0" Height="4" CornerRadius="2" Margin="0,0,4,0" Background="{StaticResource PsNeutralSoftBrush}"/>
+            <Border x:Name="Bar1" Grid.Column="1" Height="4" CornerRadius="2" Margin="0,0,4,0" Background="{StaticResource PsNeutralSoftBrush}"/>
+            <Border x:Name="Bar2" Grid.Column="2" Height="4" CornerRadius="2" Margin="0,0,4,0" Background="{StaticResource PsNeutralSoftBrush}"/>
+            <Border x:Name="Bar3" Grid.Column="3" Height="4" CornerRadius="2" Background="{StaticResource PsNeutralSoftBrush}"/>
+            <TextBlock x:Name="StrengthText" Grid.Column="4" MinWidth="78" TextAlignment="Right" FontSize="12" FontWeight="SemiBold"
+                       Foreground="{StaticResource PsTextMutedBrush}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+        </Grid>
+        <TextBlock x:Name="WarningText" Classes="hint" Foreground="{StaticResource PsWarningBrush}"
+                   TextWrapping="Wrap" IsVisible="False" Margin="0,2,0,4"/>
+    </StackPanel>
+</UserControl>

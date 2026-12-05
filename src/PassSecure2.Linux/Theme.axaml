@@ -1,0 +1,194 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Visual da marca PassSecure (mesmas cores, ícones e logo da versão Windows). -->
+  <Styles.Resources>
+    <ResourceDictionary>
+      <SolidColorBrush x:Key="PsBackgroundBrush" Color="#F4F6FA"/>
+      <SolidColorBrush x:Key="PsSurfaceBrush" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="PsSurfaceMutedBrush" Color="#F8FAFC"/>
+      <SolidColorBrush x:Key="PsLineBrush" Color="#E1E6EE"/>
+      <SolidColorBrush x:Key="PsLineStrongBrush" Color="#C9D1DD"/>
+      <SolidColorBrush x:Key="PsTextBrush" Color="#16243F"/>
+      <SolidColorBrush x:Key="PsTextSecondaryBrush" Color="#55617A"/>
+      <SolidColorBrush x:Key="PsTextMutedBrush" Color="#6B7588"/>
+      <SolidColorBrush x:Key="PsNeutralSoftBrush" Color="#EEF1F6"/>
+      <SolidColorBrush x:Key="PsAccentBrush" Color="#2F6BFF"/>
+      <SolidColorBrush x:Key="PsAccentHoverBrush" Color="#2559D9"/>
+      <SolidColorBrush x:Key="PsAccentSoftBrush" Color="#EAF0FF"/>
+      <SolidColorBrush x:Key="PsSuccessBrush" Color="#17804D"/>
+      <SolidColorBrush x:Key="PsSuccessSoftBrush" Color="#E6F5EC"/>
+      <SolidColorBrush x:Key="PsWarningBrush" Color="#A85800"/>
+      <SolidColorBrush x:Key="PsWarningSoftBrush" Color="#FFF2DD"/>
+      <SolidColorBrush x:Key="PsDangerBrush" Color="#C0352B"/>
+      <SolidColorBrush x:Key="PsDangerHoverBrush" Color="#A32A22"/>
+      <SolidColorBrush x:Key="PsDangerSoftBrush" Color="#FDECEA"/>
+      <SolidColorBrush x:Key="PsDangerLineBrush" Color="#E7B5B0"/>
+      <FontFamily x:Key="PsFont">avares://PassSecure/Assets/Fonts#Red Hat Display</FontFamily>
+
+      <!-- Ícones (Favowrite, estilo regular) -->
+      <StreamGeometry x:Key="IconHeart">F1 M178 40c-20.65 0-38.73 8.88-50 23.89C116.73 48.88 98.65 40 78 40a62.07 62.07 0 0 0-62 62c0 70 103.79 126.66 108.21 129a8 8 0 0 0 7.58 0C136.21 228.66 240 172 240 102a62.07 62.07 0 0 0-62-62m-50 174.8c-18.26-10.64-96-59.11-96-112.8a46.06 46.06 0 0 1 46-46c19.45 0 35.78 10.36 42.6 27a8 8 0 0 0 14.8 0c6.82-16.67 23.15-27 42.6-27a46.06 46.06 0 0 1 46 46c0 53.61-77.76 102.15-96 112.8</StreamGeometry>
+      <StreamGeometry x:Key="IconCopy">F1 M216 32H88a8 8 0 0 0-8 8v40H40a8 8 0 0 0-8 8v128a8 8 0 0 0 8 8h128a8 8 0 0 0 8-8v-40h40a8 8 0 0 0 8-8V40a8 8 0 0 0-8-8m-56 176H48V96h112Zm48-48h-32V88a8 8 0 0 0-8-8H96V48h112Z</StreamGeometry>
+      <StreamGeometry x:Key="IconFolderOpen">F1 M 245 110.64 C 241.99 106.46 237.15 103.99 232 104 H 216 V 88 C 216 79.16 208.84 72 200 72 H 130.67 L 102.94 51.2 C 100.17 49.12 96.8 48 93.34 48 H 40 C 31.16 48 24 55.16 24 64 V 208 C 24 212.42 27.58 216 32 216 H 211.1 C 214.54 216 217.6 213.8 218.69 210.53 L 247.18 125.06 C 248.81 120.18 248 114.82 245 110.64 M 93.34 64 123.2 86.4 C 124.58 87.44 126.27 88 128 88 H 200 V 104 H 69.77 C 62.88 104 56.77 108.41 54.59 114.94 L 40 158.7 V 64 H 93.34 Z M 205.34 200 H 43.1 L 69.77 120 H 232 L 205.34 200 Z</StreamGeometry>
+      <StreamGeometry x:Key="IconLock">F1 M 128 112 C 114.1 112 102.31 122.2 100.3 135.96 C 98.3 149.71 106.68 162.85 120 166.83 V 184 C 120 188.42 123.58 192 128 192 C 132.42 192 136 188.42 136 184 V 166.83 C 149.32 162.85 157.7 149.71 155.7 135.96 C 153.69 122.2 141.9 112 128 112 M 128 152 C 121.37 152 116 146.63 116 140 C 116 133.37 121.37 128 128 128 C 134.63 128 140 133.37 140 140 C 140 146.63 134.63 152 128 152 M 208 80 H 176 V 56 C 176 29.49 154.51 8 128 8 C 101.49 8 80 29.49 80 56 V 80 H 48 C 39.16 80 32 87.16 32 96 V 208 C 32 216.84 39.16 224 48 224 H 208 C 216.84 224 224 216.84 224 208 V 96 C 224 87.16 216.84 80 208 80 M 96 56 C 96 38.33 110.33 24 128 24 C 145.67 24 160 38.33 160 56 V 80 H 96 V 56 Z M 208 208 H 48 V 96 H 208 V 208 Z</StreamGeometry>
+      <StreamGeometry x:Key="IconLockOpen">F1 M 208 80 H 96 V 56 C 96 38.33 110.33 24 128 24 C 143.37 24 157.2 35 160.16 49.59 C 161.07 53.88 165.27 56.63 169.57 55.76 C 173.87 54.89 176.67 50.72 175.84 46.41 C 171.32 24.15 151.2 8 128 8 C 101.5 8.03 80.03 29.5 80 56 L 80 80 H 48 C 39.16 80 32 87.16 32 96 V 208 C 32 216.84 39.16 224 48 224 H 208 C 216.84 224 224 216.84 224 208 V 96 C 224 87.16 216.84 80 208 80 M 208 208 H 48 V 96 H 208 V 208 Z M 128 112 C 114.1 112 102.31 122.2 100.3 135.96 C 98.3 149.71 106.68 162.85 120 166.83 V 184 C 120 188.42 123.58 192 128 192 C 132.42 192 136 188.42 136 184 V 166.83 C 149.32 162.85 157.7 149.71 155.7 135.96 C 153.69 122.2 141.9 112 128 112 M 128 152 C 121.37 152 116 146.63 116 140 C 116 133.37 121.37 128 128 128 C 134.63 128 140 133.37 140 140 C 140 146.63 134.63 152 128 152</StreamGeometry>
+      <StreamGeometry x:Key="IconShieldCheck">F1 M 208 40 H 48 C 39.16 40 32 47.16 32 56 V 112 C 32 164.72 57.52 196.67 78.93 214.19 C 101.99 233.05 124.93 239.45 125.93 239.72 C 127.31 240.09 128.75 240.09 130.13 239.72 C 131.13 239.45 154.04 233.05 177.13 214.19 C 198.48 196.67 224 164.72 224 112 V 56 C 224 47.16 216.84 40 208 40 M 208 112 C 208 149.07 194.34 179.16 167.4 201.42 C 155.68 211.08 142.34 218.6 128 223.62 C 113.85 218.68 100.68 211.3 89.08 201.81 C 61.82 179.51 48 149.3 48 112 V 56 H 208 V 112 Z M 82.34 141.66 C 79.21 138.53 79.21 133.47 82.34 130.34 C 85.47 127.21 90.53 127.21 93.66 130.34 L 112 148.69 L 162.34 98.34 C 165.47 95.21 170.53 95.21 173.66 98.34 C 176.79 101.47 176.79 106.53 173.66 109.66 L 117.66 165.66 C 116.16 167.16 114.12 168.01 112 168.01 C 109.88 168.01 107.84 167.16 106.34 165.66 L 82.34 141.66 Z</StreamGeometry>
+      <StreamGeometry x:Key="IconKey">F1 M 216.57 39.43 C 190.41 13.24 149.7 8.41 118.14 27.76 C 86.58 47.11 72.42 85.59 83.91 120.78 L 28.69 176 C 25.69 179 24 183.07 24 187.31 V 216 C 24 224.84 31.16 232 40 232 H 72 C 76.42 232 80 228.42 80 224 V 208 H 96 C 100.42 208 104 204.42 104 200 V 184 H 120 C 122.12 184 124.16 183.16 125.66 181.66 L 135.22 172.09 C 143.22 174.69 151.59 176.01 160 176 H 160.1 C 192.44 175.96 221.57 156.45 233.93 126.57 C 246.29 96.68 239.44 62.3 216.57 39.43 M 224 98.1 C 222.91 132.19 194.25 159.96 160.11 160 H 160 C 151.9 160.01 143.88 158.48 136.35 155.49 C 133.34 154.18 129.83 154.85 127.51 157.17 L 116.69 168 H 96 C 91.58 168 88 171.58 88 176 V 192 H 72 C 67.58 192 64 195.58 64 200 V 216 H 40 V 187.31 L 98.83 128.49 C 101.15 126.17 101.82 122.66 100.51 119.65 C 97.51 112.1 95.98 104.04 96 95.92 C 96 61.78 123.81 33.12 157.9 32.03 C 175.6 31.44 192.75 38.21 205.28 50.73 C 217.8 63.25 224.58 80.4 224 98.1 M 192 76 C 192 82.63 186.63 88 180 88 C 173.37 88 168 82.63 168 76 C 168 69.37 173.37 64 180 64 C 186.63 64 192 69.37 192 76</StreamGeometry>
+      <StreamGeometry x:Key="IconRotate">F1 M 224 48 V 96 C 224 100.42 220.42 104 216 104 H 168 C 163.58 104 160 100.42 160 96 C 160 91.58 163.58 88 168 88 H 196.69 L 182.06 73.37 C 167.19 58.44 147 50.01 125.93 49.94 L 125.48 49.94 C 104.58 49.89 84.5 58.07 69.59 72.71 C 66.41 75.68 61.45 75.56 58.41 72.45 C 55.37 69.34 55.37 64.38 58.41 61.27 C 96.03 24.5 156.23 24.86 193.41 62.06 L 208 76.69 V 48 C 208 43.58 211.58 40 216 40 C 220.42 40 224 43.58 224 48 M 186.41 183.29 C 155.07 213.91 104.92 213.61 73.94 182.63 L 59.31 168 H 88 C 92.42 168 96 164.42 96 160 C 96 155.58 92.42 152 88 152 H 40 C 35.58 152 32 155.58 32 160 V 208 C 32 212.42 35.58 216 40 216 C 44.42 216 48 212.42 48 208 V 179.31 L 62.63 193.94 C 80.47 211.87 104.7 221.99 130 222.06 H 130.53 C 155.61 222.12 179.7 212.3 197.6 194.73 C 200.64 191.62 200.64 186.66 197.6 183.55 C 194.56 180.44 189.6 180.32 186.42 183.29 L 186.41 183.29 Z</StreamGeometry>
+      <StreamGeometry x:Key="IconShieldSlash">F1 M 53.92 34.62 C 51.44 31.91 47.44 31.23 44.21 32.97 C 40.97 34.72 39.35 38.44 40.26 42 C 35.16 44.82 32 50.18 32 56 V 112 C 32 164.72 57.52 196.67 78.93 214.19 C 101.99 233.05 124.93 239.46 125.93 239.72 C 127.31 240.09 128.75 240.09 130.13 239.72 C 131.49 239.35 161.4 230.94 187.22 205 L 202.11 221.38 C 204.02 223.54 206.94 224.5 209.76 223.9 C 212.58 223.29 214.86 221.23 215.72 218.48 C 216.59 215.73 215.91 212.73 213.95 210.62 L 53.92 34.62 Z M 127.99 223.62 C 113.85 218.67 100.68 211.29 89.07 201.81 C 61.82 179.51 48 149.3 48 112 V 56 H 51.71 L 176.41 193.15 C 162.76 206.8 146.21 217.21 128 223.62 L 127.99 223.62 Z M 224 56 V 112 C 224 132.58 220.11 151.61 212.44 168.59 C 210.62 172.62 205.88 174.4 201.85 172.59 C 197.83 170.77 196.04 166.03 197.86 162 C 204.59 147.11 208 130.29 208 112 V 56 H 98.52 C 94.1 56 90.52 52.42 90.52 48 C 90.52 43.58 94.1 40 98.52 40 H 208 C 216.84 40 224 47.16 224 56</StreamGeometry>
+      <StreamGeometry x:Key="IconAudit">F1 M 32 64 C 32 59.58 35.58 56 40 56 H 216 C 220.42 56 224 59.58 224 64 C 224 68.42 220.42 72 216 72 H 40 C 35.58 72 32 68.42 32 64 M 40 136 H 112 C 116.42 136 120 132.42 120 128 C 120 123.58 116.42 120 112 120 H 40 C 35.58 120 32 123.58 32 128 C 32 132.42 35.58 136 40 136 M 128 184 H 40 C 35.58 184 32 187.58 32 192 C 32 196.42 35.58 200 40 200 H 128 C 132.42 200 136 196.42 136 192 C 136 187.58 132.42 184 128 184 M 237.66 197.66 C 236.16 199.16 234.12 200.01 232 200.01 C 229.88 200.01 227.84 199.16 226.34 197.66 L 206 177.36 C 188.87 188.66 165.95 185.16 152.98 169.26 C 140 153.35 141.17 130.2 155.69 115.69 C 170.2 101.17 193.35 100 209.26 112.98 C 225.16 125.95 228.66 148.87 217.36 166 L 237.66 186.3 C 239.17 187.8 240.03 189.85 240.03 191.98 C 240.03 194.11 239.17 196.16 237.66 197.66 M 184 168 C 197.25 168 208 157.25 208 144 C 208 130.75 197.25 120 184 120 C 170.75 120 160 130.75 160 144 C 160 157.25 170.75 168 184 168</StreamGeometry>
+      <StreamGeometry x:Key="IconPlus">F1 M 128 24 C 70.56 24 24 70.56 24 128 C 24 185.44 70.56 232 128 232 C 185.44 232 232 185.44 232 128 C 231.94 70.59 185.41 24.06 128 24 M 128 216 C 79.4 216 40 176.6 40 128 C 40 79.4 79.4 40 128 40 C 176.6 40 216 79.4 216 128 C 215.94 176.58 176.58 215.94 128 216 M 176 128 C 176 132.42 172.42 136 168 136 H 136 V 168 C 136 172.42 132.42 176 128 176 C 123.58 176 120 172.42 120 168 V 136 H 88 C 83.58 136 80 132.42 80 128 C 80 123.58 83.58 120 88 120 H 120 V 88 C 120 83.58 123.58 80 128 80 C 132.42 80 136 83.58 136 88 V 120 H 168 C 172.42 120 176 123.58 176 128</StreamGeometry>
+      <StreamGeometry x:Key="IconWarning">F1 M 236.8 188.09 149.35 36.22 C 144.9 28.65 136.78 24 128 24 C 119.22 24 111.1 28.65 106.65 36.22 L 19.2 188.09 C 14.92 195.42 14.92 204.48 19.2 211.81 C 23.6 219.42 31.76 224.08 40.55 224 L 215.45 224 C 224.24 224.07 232.38 219.42 236.78 211.81 C 241.07 204.49 241.08 195.42 236.8 188.09 M 222.93 203.8 C 221.38 206.45 218.52 208.05 215.45 208 H 40.55 C 37.48 208.05 34.62 206.45 33.07 203.8 C 31.67 201.42 31.67 198.46 33.07 196.08 L 120.52 44.21 C 122.1 41.58 124.95 39.97 128.02 39.97 C 131.09 39.97 133.94 41.58 135.52 44.21 L 222.97 196.08 C 224.36 198.47 224.35 201.43 222.93 203.8 M 120 144 V 104 C 120 99.58 123.58 96 128 96 C 132.42 96 136 99.58 136 104 V 144 C 136 148.42 132.42 152 128 152 C 123.58 152 120 148.42 120 144 M 140 180 C 140 186.63 134.63 192 128 192 C 121.37 192 116 186.63 116 180 C 116 173.37 121.37 168 128 168 C 134.63 168 140 173.37 140 180</StreamGeometry>
+      <StreamGeometry x:Key="IconFolder">F1 M 216 72 H 130.67 L 102.93 51.2 C 100.16 49.12 96.79 48 93.33 48 H 40 C 31.16 48 24 55.16 24 64 V 200 C 24 208.84 31.16 216 40 216 H 216.89 C 225.23 215.99 231.99 209.23 232 200.89 L 232 88 C 232 79.16 224.84 72 216 72 M 216 200 H 40 V 64 H 93.33 L 123.2 86.4 C 124.58 87.44 126.27 88 128 88 H 216 V 200 Z</StreamGeometry>
+
+      <!-- Logo -->
+      <DrawingImage x:Key="LogoLockup">
+        <DrawingImage.Drawing>
+          <DrawingGroup>
+            <GeometryDrawing Brush="#16243F" Geometry="F0 M 24 84 V 64 C 24 52.95 32.95 44 44 44 H 96 C 101.3 44.02 106.37 46.14 110.1 49.9 L 128.2 68 H 212 C 223.05 68 232 76.95 232 88 L 232 196 C 232 207.05 223.05 216 212 216 H 44 C 32.95 216 24 207.05 24 196 L 24 84 Z M 106 128 C 106 115.85 115.85 106 128 106 C 140.15 106 150 115.85 150 128 C 149.72 137.21 143.74 145.27 135 148.2 L 143 192 H 113 L 121 148.2 C 112.26 145.27 106.28 137.21 106 128 Z"/>
+            <GeometryDrawing Brush="#16243F" Geometry="F1 M 308.16 170 V 86 H 348.48 Q 356.76 86 363 89.24 Q 369.24 92.48 372.72 98.3 Q 376.2 104.12 376.2 111.68 Q 376.2 119.12 372.72 124.88 Q 369.24 130.64 362.94 133.94 Q 356.64 137.24 348.48 137.24 H 322.92 V 170 H 308.16 Z M 322.92 124.76 H 346.92 Q 353.52 124.76 357.42 121.22 Q 361.32 117.68 361.32 111.8 Q 361.32 105.92 357.42 102.38 Q 353.52 98.84 346.92 98.84 H 322.92 V 124.76 Z M 406.92 171.08 Q 400.32 171.08 395.22 168.68 Q 390.12 166.28 387.24 162.02 Q 384.36 157.76 384.36 152.24 Q 384.36 143.36 391.02 138.44 Q 397.68 133.52 409.32 133.52 Q 417.96 133.52 425.4 136.4 V 130.88 Q 425.4 124.88 421.86 121.88 Q 418.32 118.88 411.36 118.88 Q 407.28 118.88 402.72 120.08 Q 398.16 121.28 392.28 124.04 L 387.24 113.48 Q 394.32 110.24 400.68 108.62 Q 407.04 107 413.52 107 Q 425.76 107 432.48 112.88 Q 439.2 118.76 439.2 129.44 V 170 H 425.4 V 165.08 Q 421.44 168.2 416.88 169.64 Q 412.32 171.08 406.92 171.08 Z M 397.68 151.88 Q 397.68 155.96 401.16 158.42 Q 404.64 160.88 410.4 160.88 Q 414.84 160.88 418.62 159.62 Q 422.4 158.36 425.4 155.84 V 146 Q 422.16 144.44 418.62 143.66 Q 415.08 142.88 410.88 142.88 Q 404.76 142.88 401.22 145.28 Q 397.68 147.68 397.68 151.88 Z M 474.6 171.2 Q 466.32 171.2 459.24 168.92 Q 452.16 166.64 447 162.32 L 454.2 152.96 Q 459.36 156.8 464.34 158.66 Q 469.32 160.52 474.36 160.52 Q 480.36 160.52 484.08 158.3 Q 487.8 156.08 487.8 152.48 Q 487.8 149.6 485.64 147.92 Q 483.48 146.24 478.92 145.52 L 467.4 143.84 Q 458.16 142.52 453.48 138.02 Q 448.8 133.52 448.8 126.2 Q 448.8 120.44 451.86 116.18 Q 454.92 111.92 460.56 109.52 Q 466.2 107.12 473.76 107.12 Q 480.48 107.12 486.78 109.04 Q 493.08 110.96 498.72 114.92 L 491.88 124.16 Q 486.72 120.92 482.04 119.42 Q 477.36 117.92 472.56 117.92 Q 467.52 117.92 464.46 119.9 Q 461.4 121.88 461.4 125.24 Q 461.4 128.24 463.56 129.86 Q 465.72 131.48 470.76 132.2 L 482.16 133.88 Q 491.4 135.08 496.2 139.58 Q 501 144.08 501 151.28 Q 501 157.04 497.52 161.54 Q 494.04 166.04 488.1 168.62 Q 482.16 171.2 474.6 171.2 Z M 531.84 171.2 Q 523.56 171.2 516.48 168.92 Q 509.4 166.64 504.24 162.32 L 511.44 152.96 Q 516.6 156.8 521.58 158.66 Q 526.56 160.52 531.6 160.52 Q 537.6 160.52 541.32 158.3 Q 545.04 156.08 545.04 152.48 Q 545.04 149.6 542.88 147.92 Q 540.72 146.24 536.16 145.52 L 524.64 143.84 Q 515.4 142.52 510.72 138.02 Q 506.04 133.52 506.04 126.2 Q 506.04 120.44 509.1 116.18 Q 512.16 111.92 517.8 109.52 Q 523.44 107.12 531 107.12 Q 537.72 107.12 544.02 109.04 Q 550.32 110.96 555.96 114.92 L 549.12 124.16 Q 543.96 120.92 539.28 119.42 Q 534.6 117.92 529.8 117.92 Q 524.76 117.92 521.7 119.9 Q 518.64 121.88 518.64 125.24 Q 518.64 128.24 520.8 129.86 Q 522.96 131.48 528 132.2 L 539.4 133.88 Q 548.64 135.08 553.44 139.58 Q 558.24 144.08 558.24 151.28 Q 558.24 157.04 554.76 161.54 Q 551.28 166.04 545.34 168.62 Q 539.4 171.2 531.84 171.2 Z"/>
+            <GeometryDrawing Brush="#2F6BFF" Geometry="F1 M 597.64 171.2 Q 587.68 171.2 578.56 167.18 Q 569.44 163.16 562.48 155.6 L 568.6 149.24 Q 575.08 156.2 582.46 159.68 Q 589.84 163.16 598 163.16 Q 604.6 163.16 609.7 161.06 Q 614.8 158.96 617.68 155.18 Q 620.56 151.4 620.56 146.6 Q 620.56 140.12 616.06 136.64 Q 611.56 133.16 601.24 131.48 L 589.12 129.56 Q 577 127.52 571.24 122.36 Q 565.48 117.2 565.48 108.32 Q 565.48 101.36 569.2 96.08 Q 572.92 90.8 579.58 87.86 Q 586.24 84.92 595 84.92 Q 603.88 84.92 612.46 87.8 Q 621.04 90.68 628.12 96.08 L 622.84 103.28 Q 609.04 92.84 594.64 92.84 Q 588.64 92.84 584.08 94.7 Q 579.52 96.56 577 99.86 Q 574.48 103.16 574.48 107.6 Q 574.48 113.48 578.44 116.6 Q 582.4 119.72 591.52 121.16 L 603.52 123.08 Q 617.32 125.36 623.56 130.82 Q 629.8 136.28 629.8 146.12 Q 629.8 153.44 625.72 159.14 Q 621.64 164.84 614.38 168.02 Q 607.12 171.2 597.64 171.2 Z M 668.92 171.08 Q 660.28 171.08 653.26 166.94 Q 646.24 162.8 642.1 155.72 Q 637.96 148.64 637.96 139.88 Q 637.96 131.24 641.92 124.22 Q 645.88 117.2 652.6 113.06 Q 659.32 108.92 667.6 108.92 Q 675.64 108.92 682.06 113.06 Q 688.48 117.2 692.26 124.22 Q 696.04 131.24 696.04 139.88 V 142.64 H 646.72 Q 647.44 148.52 650.5 153.2 Q 653.56 157.88 658.48 160.58 Q 663.4 163.28 669.28 163.28 Q 673.96 163.28 678.4 161.84 Q 682.84 160.4 685.84 157.76 L 691.36 163.64 Q 686.32 167.36 680.86 169.22 Q 675.4 171.08 668.92 171.08 Z M 646.96 135.56 H 687.16 Q 686.44 130.16 683.62 125.9 Q 680.8 121.64 676.6 119.18 Q 672.4 116.72 667.36 116.72 Q 662.2 116.72 657.88 119.12 Q 653.56 121.52 650.68 125.78 Q 647.8 130.04 646.96 135.56 Z M 736.24 171.08 Q 727.72 171.08 720.76 166.94 Q 713.8 162.8 709.72 155.72 Q 705.64 148.64 705.64 139.88 Q 705.64 131.12 709.72 124.1 Q 713.8 117.08 720.76 112.88 Q 727.72 108.68 736.24 108.68 Q 742.84 108.68 748.96 111.14 Q 755.08 113.6 759.76 118.16 L 754.12 124.64 Q 750.52 120.8 745.9 118.82 Q 741.28 116.84 736.36 116.84 Q 730.24 116.84 725.26 119.9 Q 720.28 122.96 717.34 128.18 Q 714.4 133.4 714.4 139.88 Q 714.4 146.36 717.34 151.64 Q 720.28 156.92 725.32 159.98 Q 730.36 163.04 736.48 163.04 Q 741.4 163.04 745.78 161.12 Q 750.16 159.2 754 155.48 L 759.52 161.48 Q 754.72 166.04 748.72 168.56 Q 742.72 171.08 736.24 171.08 Z M 793 171.2 Q 786.16 171.2 780.88 168.26 Q 775.6 165.32 772.66 160.1 Q 769.72 154.88 769.72 147.92 V 109.88 H 778.48 V 146.12 Q 778.48 154.16 783.04 158.78 Q 787.6 163.4 795.28 163.4 Q 800.68 163.4 804.94 160.94 Q 809.2 158.48 811.84 154.04 V 109.88 H 820.72 V 170 H 811.84 V 163.04 Q 804.76 171.2 793 171.2 Z M 835.84 170 V 109.88 H 844.72 V 118.4 Q 847.48 113.72 851.74 111.14 Q 856 108.56 861.52 108.56 Q 864.64 108.56 867.16 109.4 V 117.56 Q 865.6 116.96 864.04 116.72 Q 862.48 116.48 860.92 116.48 Q 855.4 116.48 851.26 119.66 Q 847.12 122.84 844.72 128.84 V 170 H 835.84 Z M 905.56 171.08 Q 896.92 171.08 889.9 166.94 Q 882.88 162.8 878.74 155.72 Q 874.6 148.64 874.6 139.88 Q 874.6 131.24 878.56 124.22 Q 882.52 117.2 889.24 113.06 Q 895.96 108.92 904.24 108.92 Q 912.28 108.92 918.7 113.06 Q 925.12 117.2 928.9 124.22 Q 932.68 131.24 932.68 139.88 V 142.64 H 883.36 Q 884.08 148.52 887.14 153.2 Q 890.2 157.88 895.12 160.58 Q 900.04 163.28 905.92 163.28 Q 910.6 163.28 915.04 161.84 Q 919.48 160.4 922.48 157.76 L 928 163.64 Q 922.96 167.36 917.5 169.22 Q 912.04 171.08 905.56 171.08 Z M 883.6 135.56 H 923.8 Q 923.08 130.16 920.26 125.9 Q 917.44 121.64 913.24 119.18 Q 909.04 116.72 904 116.72 Q 898.84 116.72 894.52 119.12 Q 890.2 121.52 887.32 125.78 Q 884.44 130.04 883.6 135.56 Z"/>
+            <DrawingGroup>
+              <DrawingGroup.Transform>
+                <TransformGroup>
+                  <ScaleTransform ScaleX="0.7550" ScaleY="0.7550"/>
+                  <RotateTransform Angle="-8" CenterX="37.75" CenterY="0"/>
+                  <TranslateTransform X="867.89" Y="97.92"/>
+                </TransformGroup>
+              </DrawingGroup.Transform>
+              <GeometryDrawing Brush="#16243F" Geometry="F1 M 21 -23 V -37 C 21 -66 79 -66 79 -37 V -23 Q 50 -11 21 -23 Z M 2 -9 C 2 -19 10 -23 20 -19 Q 50 -5 80 -19 C 90 -23 98 -19 98 -9 C 98 -2 92 4 85 6 C 85 -1 71 -4 50 -4 C 29 -4 15 -1 15 6 C 8 4 2 -2 2 -9 Z"/>
+            </DrawingGroup>
+          </DrawingGroup>
+        </DrawingImage.Drawing>
+      </DrawingImage>
+    </ResourceDictionary>
+  </Styles.Resources>
+
+  <Style Selector="Window">
+    <Setter Property="Background" Value="{StaticResource PsBackgroundBrush}"/>
+    <Setter Property="Foreground" Value="{StaticResource PsTextBrush}"/>
+    <Setter Property="FontFamily" Value="{StaticResource PsFont}"/>
+    <Setter Property="FontSize" Value="13.5"/>
+  </Style>
+
+  <Style Selector="TextBlock.label">
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="FontSize" Value="12.5"/>
+    <Setter Property="Foreground" Value="{StaticResource PsTextSecondaryBrush}"/>
+  </Style>
+  <Style Selector="TextBlock.hint">
+    <Setter Property="FontSize" Value="12.5"/>
+    <Setter Property="Foreground" Value="{StaticResource PsTextMutedBrush}"/>
+    <Setter Property="TextWrapping" Value="Wrap"/>
+  </Style>
+  <Style Selector="TextBlock.body">
+    <Setter Property="Foreground" Value="{StaticResource PsTextSecondaryBrush}"/>
+    <Setter Property="TextWrapping" Value="Wrap"/>
+    <Setter Property="LineHeight" Value="19"/>
+  </Style>
+  <Style Selector="TextBlock.title">
+    <Setter Property="FontSize" Value="17"/>
+    <Setter Property="FontWeight" Value="Bold"/>
+    <Setter Property="Foreground" Value="{StaticResource PsTextBrush}"/>
+    <Setter Property="TextWrapping" Value="Wrap"/>
+  </Style>
+
+  <Style Selector="Border.card">
+    <Setter Property="Background" Value="{StaticResource PsSurfaceBrush}"/>
+    <Setter Property="BorderBrush" Value="{StaticResource PsLineBrush}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="14"/>
+    <Setter Property="Padding" Value="20,18"/>
+  </Style>
+  <Style Selector="Border.badge">
+    <Setter Property="Width" Value="46"/>
+    <Setter Property="Height" Value="46"/>
+    <Setter Property="CornerRadius" Value="13"/>
+    <Setter Property="VerticalAlignment" Value="Top"/>
+    <Setter Property="Margin" Value="0,0,14,0"/>
+  </Style>
+
+  <Style Selector="PathIcon">
+    <Setter Property="Width" Value="16"/>
+    <Setter Property="Height" Value="16"/>
+  </Style>
+  <Style Selector="Border.badge PathIcon">
+    <Setter Property="Width" Value="24"/>
+    <Setter Property="Height" Value="24"/>
+  </Style>
+
+  <!-- Botões: padrão contornado; .primary azul; .danger vermelho contornado; .dangerfill vermelho cheio; .ghost sem borda -->
+  <Style Selector="Button">
+    <Setter Property="Background" Value="{StaticResource PsSurfaceBrush}"/>
+    <Setter Property="BorderBrush" Value="{StaticResource PsLineStrongBrush}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Foreground" Value="{StaticResource PsTextBrush}"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="CornerRadius" Value="9"/>
+    <Setter Property="Padding" Value="14,8"/>
+    <Setter Property="MinHeight" Value="36"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Cursor" Value="Hand"/>
+  </Style>
+  <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource PsNeutralSoftBrush}"/>
+    <Setter Property="BorderBrush" Value="{StaticResource PsLineStrongBrush}"/>
+    <Setter Property="Foreground" Value="{StaticResource PsTextBrush}"/>
+  </Style>
+  <Style Selector="Button.primary">
+    <Setter Property="Background" Value="{StaticResource PsAccentBrush}"/>
+    <Setter Property="BorderBrush" Value="{StaticResource PsAccentBrush}"/>
+    <Setter Property="Foreground" Value="#FFFFFF"/>
+  </Style>
+  <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource PsAccentHoverBrush}"/>
+    <Setter Property="BorderBrush" Value="{StaticResource PsAccentHoverBrush}"/>
+    <Setter Property="Foreground" Value="#FFFFFF"/>
+  </Style>
+  <Style Selector="Button.danger">
+    <Setter Property="BorderBrush" Value="{StaticResource PsDangerLineBrush}"/>
+    <Setter Property="Foreground" Value="{StaticResource PsDangerBrush}"/>
+  </Style>
+  <Style Selector="Button.danger:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource PsDangerSoftBrush}"/>
+    <Setter Property="BorderBrush" Value="{StaticResource PsDangerLineBrush}"/>
+    <Setter Property="Foreground" Value="{StaticResource PsDangerBrush}"/>
+  </Style>
+  <Style Selector="Button.dangerfill">
+    <Setter Property="Background" Value="{StaticResource PsDangerBrush}"/>
+    <Setter Property="BorderBrush" Value="{StaticResource PsDangerBrush}"/>
+    <Setter Property="Foreground" Value="#FFFFFF"/>
+  </Style>
+  <Style Selector="Button.dangerfill:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource PsDangerHoverBrush}"/>
+    <Setter Property="BorderBrush" Value="{StaticResource PsDangerHoverBrush}"/>
+    <Setter Property="Foreground" Value="#FFFFFF"/>
+  </Style>
+  <Style Selector="Button.ghost">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="Foreground" Value="{StaticResource PsTextSecondaryBrush}"/>
+  </Style>
+
+  <Style Selector="TextBox">
+    <Setter Property="Background" Value="{StaticResource PsSurfaceBrush}"/>
+    <Setter Property="BorderBrush" Value="{StaticResource PsLineStrongBrush}"/>
+    <Setter Property="CornerRadius" Value="9"/>
+    <Setter Property="MinHeight" Value="36"/>
+    <Setter Property="Padding" Value="10,8"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+  </Style>
+  <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
+    <Setter Property="BorderBrush" Value="{StaticResource PsAccentBrush}"/>
+  </Style>
+  <Style Selector="TextBox:readonly /template/ Border#PART_BorderElement">
+    <Setter Property="Background" Value="{StaticResource PsSurfaceMutedBrush}"/>
+  </Style>
+
+  <Style Selector="ProgressBar">
+    <Setter Property="Height" Value="6"/>
+    <Setter Property="MinHeight" Value="6"/>
+    <Setter Property="Foreground" Value="{StaticResource PsAccentBrush}"/>
+    <Setter Property="Background" Value="{StaticResource PsLineBrush}"/>
+    <Setter Property="CornerRadius" Value="3"/>
+  </Style>
+</Styles>

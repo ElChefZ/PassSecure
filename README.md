@@ -1,0 +1,101 @@
+<div align="center">
+
+<img src="assets/logo.svg" alt="PassSecure" width="420">
+
+### Lock a folder with a password. It opens when you need it and locks itself when you close it.
+
+![Status: beta](https://img.shields.io/badge/status-beta-orange) ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue) ![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-16243f) ![Linux: Omarchy](https://img.shields.io/badge/Linux-Omarchy%204.5-16243f) ![.NET 10](https://img.shields.io/badge/.NET-10-512bd4)
+
+**🌐 English** · [Português (BR)](README.pt-BR.md) · [Español](README.es.md)
+
+</div>
+
+> [!WARNING]
+> **Beta software. Back up your files before protecting a folder.**
+> PassSecure has passed its own test suite and an internal security review, but it has **not** had an independent audit yet. If you lose both the password and the 12 recovery words, **nobody can recover your files**, including the author. It is provided "as is", without warranty (see [LICENSE](LICENSE)).
+
+## What it does
+
+Pick a folder and set a password. PassSecure encrypts every file inside it and hides the names. After that:
+
+- **Opening the folder** in File Explorer (Windows) or Nautilus (Linux) asks for the password and decrypts everything.
+- **Closing the folder window** encrypts everything again. No password needed to lock.
+- **New files** dropped into a locked folder are encrypted on their own within seconds.
+- **Shutting down, sleeping or restarting** with the folder open locks it first.
+- **Programs holding a file** (an open document, for example) are asked to close, so the file can be locked. Unsaved changes in them are lost; this can be turned off.
+- **12 recovery words** open the folder if you forget the password. They are shown once.
+
+Someone who copies the folder, or boots your PC from a USB stick, sees only files with random names and random-looking content.
+
+## Download
+
+Get the latest build on the [Releases](../../releases) page.
+
+| System | File | Notes |
+|---|---|---|
+| Windows 10 / 11 (x64) | `PassSecure-win-x64.exe` | Single file, no install. The .exe is **not code-signed yet**, so SmartScreen may warn: *More info → Run anyway*. |
+| Linux, Omarchy 4.5 (x64) | `PassSecure-linux-x64.tar.gz` | Extract and run `bash linux/install.sh`. Needs Nautilus + nautilus-python. See [linux/LEIA-ME.md](linux/LEIA-ME.md). |
+
+Check the download against `SHA256SUMS.txt` in the release.
+
+## Password rules
+
+- At least **18 characters**, with **at least 12 letters and 6 digits**, in any order. Up to 64 characters; symbols and spaces are allowed.
+- Obvious passwords (sequences like `12345`, keyboard rows, repeated characters) are refused.
+- A strength meter warns about predictable choices, such as digits that look like a date.
+
+## How it protects your files
+
+| Layer | What it does |
+|---|---|
+| **AES-256-GCM** | Encrypts each file with its own subkey; any change or wrong key is detected |
+| **Argon2id, 1 GB** | Turns the password (or the 12 words) into a key. Each guess costs 1 GB of memory, which makes GPU cracking slow |
+| **Hidden names** | The real name, subfolder, date and attributes are stored *inside* the encrypted file; on disk it is just `a3f9….pss` |
+| **X25519 + ML-KEM-768** | Hybrid post-quantum public key: lets the app lock the folder without the password |
+| **ML-DSA-65** | Post-quantum signature on the folder metadata and on files locked by this device; tampered or planted files are quarantined |
+| **Device key** | Kept by Windows DPAPI or the GNOME Keyring on Linux |
+
+A random 256-bit folder key encrypts the files. That key is stored twice, wrapped by the password and by the recovery words, so either one opens the folder and neither is saved anywhere.
+
+Cryptography comes from [BouncyCastle](https://www.bouncycastle.org/csharp/) (ML-KEM, ML-DSA, X25519), [Konscious Argon2](https://github.com/kmaragon/Konscious.Security.Cryptography) and .NET's AES-GCM. Nothing is homemade at the primitive level.
+
+Technical details (in Portuguese): [docs/TECNICO.pt-BR.md](docs/TECNICO.pt-BR.md) · Security policy: [SECURITY.md](SECURITY.md)
+
+## Limits you should know
+
+- **While a folder is open, its files are decrypted on disk.** On Windows, turn on BitLocker / Device Encryption to cover this. Omarchy encrypts the whole disk (LUKS) by default.
+- Auto-lock works only while PassSecure is running (it lives in the tray and starts with the system).
+- If the power is cut or the system crashes with the folder open, the files stay open until PassSecure starts again, then they are locked right away.
+- Someone with access to the disk cannot read the files, but can delete them. Keep backups.
+- The number of files and their approximate sizes remain visible.
+
+## Build from source
+
+Requirements: [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
+
+```bash
+dotnet test tests/PassSecure2.Core.Tests          # all platforms
+```
+- **Windows:** double-click `build.bat` (tests → vulnerability check → `publish/PassSecure2.exe`).
+- **Linux (Omarchy):** `bash linux/build.sh` then `bash linux/install.sh`.
+
+Dependency versions are locked (`packages.lock.json`).
+
+## Support the project
+
+PassSecure is free and open source. If it keeps your files safe, a donation helps keep development going. Thank you! 💛 The same addresses are in the app under **Apoiar** (Support).
+
+| Coin | Network | Address |
+|---|---|---|
+| **Bitcoin (BTC)** | Bitcoin (Native SegWit) | `bc1qnkpm79xsymwn0w6gyq7hthrhd247r9pcysqs2w` |
+| **Ethereum (ETH)** | Ethereum / ERC-20 | `0xaaee7cd8a131bca4372ef14823a9dfe12f2108e3` |
+
+Send each coin only to its own address and network.
+
+## Credits
+
+Made by [ElChefZ](https://github.com/ElChefZ). Icons from [Phosphor Icons](https://phosphoricons.com) (MIT), font [Red Hat Display](https://github.com/RedHatOfficial/RedHatFont) (OFL 1.1), UI on Linux by [Avalonia](https://avaloniaui.net) (MIT). Full list: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## License
+
+Code: [Apache-2.0](LICENSE). Third-party components keep their own licenses (see `licenses/`).
