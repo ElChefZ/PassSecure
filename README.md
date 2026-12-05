@@ -4,7 +4,7 @@
 
 ### Lock a folder with a password. It opens when you need it and locks itself when you close it.
 
-![Status: beta](https://img.shields.io/badge/status-beta-orange) ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue) ![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-16243f) ![Linux: Omarchy](https://img.shields.io/badge/Linux-Omarchy%204.5-16243f) ![.NET 10](https://img.shields.io/badge/.NET-10-512bd4)
+![Price: free](https://img.shields.io/badge/price-free-brightgreen) ![Status: beta](https://img.shields.io/badge/status-beta-orange) ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue) ![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-16243f) ![Linux: Omarchy](https://img.shields.io/badge/Linux-Omarchy%204.5-16243f) ![.NET 10](https://img.shields.io/badge/.NET-10-512bd4)
 
 **🌐 English** · [Português (BR)](README.pt-BR.md) · [Español](README.es.md)
 
@@ -13,6 +13,8 @@
 > [!WARNING]
 > **Beta software. Back up your files before protecting a folder.**
 > PassSecure has passed its own test suite and an internal security review, but it has **not** had an independent audit yet. If you lose both the password and the 12 recovery words, **nobody can recover your files**, including the author. It is provided "as is", without warranty (see [LICENSE](LICENSE)).
+
+**100% free and open source.** No ads, no account, no subscription, no paid tier. It works fully offline and sends nothing anywhere.
 
 ## What it does
 
@@ -60,6 +62,47 @@ A random 256-bit folder key encrypts the files. That key is stored twice, wrappe
 Cryptography comes from [BouncyCastle](https://www.bouncycastle.org/csharp/) (ML-KEM, ML-DSA, X25519), [Konscious Argon2](https://github.com/kmaragon/Konscious.Security.Cryptography) and .NET's AES-GCM. Nothing is homemade at the primitive level.
 
 Technical details (in Portuguese): [docs/TECNICO.pt-BR.md](docs/TECNICO.pt-BR.md) · Security policy: [SECURITY.md](SECURITY.md)
+
+## How it compares
+
+| | **PassSecure** | VeraCrypt | Cryptomator | ZIP with password |
+|---|---|---|---|---|
+| Free and open source | ✅ | ✅ | ✅ (desktop) | ✅ |
+| Works on a normal folder, no virtual drive | ✅ | ❌ volume to mount | ❌ vault drive to unlock | ⚠️ archive to extract |
+| Locks itself when you close the folder window | ✅ | ❌ | ❌ | ❌ |
+| Protects files dropped in later, automatically | ✅ | ✅ while mounted | ✅ while unlocked | ❌ |
+| Hides file names | ✅ | ✅ | ✅ | ❌ |
+| Recovery words if you forget the password | ✅ 12 words | ❌ | ✅ recovery key | ❌ |
+| Default password hashing | Argon2id, 1 GB | PBKDF2-SHA512 | scrypt | PBKDF2-SHA1 |
+| Post-quantum public-key crypto | ✅ ML-KEM-768 + ML-DSA-65 | — no public keys | — | — |
+| Independent security audit | ❌ not yet | ✅ | ✅ | — |
+
+VeraCrypt and Cryptomator are excellent and audited; PassSecure trades a virtual drive for a plain folder that opens and locks with the window.
+
+## How long would it take to crack?
+
+Time to try **every** combination on a strong 16-core PC, using the cost per guess we measured for each app's default settings on the same machine:
+
+| Password | **PassSecure** | VeraCrypt | Cryptomator | ZIP (AES) |
+|---|---|---|---|---|
+| 10 million most common passwords | ~6 days* | ~40 hours | ~12 hours | ~2 minutes |
+| 8 random letters/digits | ~360,000 years | ~99,000 years | ~31,000 years | ~81 years |
+| PassSecure minimum (12 random letters + 6 digits) | **~160 trillion years** | ~43 trillion years | ~14 trillion years | ~35 billion years |
+| 12 recovery words (1154¹² ≈ 5.6 × 10³⁶) | far beyond any computer | — | — | — |
+
+\* PassSecure refuses passwords this short and obvious anyway (18+ characters, 12 letters + 6 digits, no sequences, a warning for dates). The universe is about 14 billion years old.
+
+Attackers use graphics cards, not CPUs. That makes PBKDF2 (VeraCrypt, ZIP) thousands of times faster to attack, while Argon2id with 1 GB per guess barely speeds up: a 24 GB card fits only about 20 guesses at a time. So the real gap is wider than the table shows. The weak point is always a predictable password.
+
+## What is post-quantum here (and what isn't)
+
+A large quantum computer would break today's public-key math (RSA, elliptic curves) with Shor's algorithm. Symmetric encryption is different: Grover's algorithm only halves the strength, so AES-256 keeps about 128 bits of security, which is still out of reach.
+
+- **AES-256-GCM** (file contents) and **Argon2id** (password): already considered safe against quantum computers.
+- **ML-KEM-768** (NIST FIPS 203): the public key that lets PassSecure lock a folder **without** asking for the password. It is combined with X25519, so it stays secure as long as either one holds.
+- **ML-DSA-65** (NIST FIPS 204): signs the folder metadata and the files locked by your device, so tampered or planted files are caught.
+
+Those are the parts that classic apps would have to replace before quantum computers arrive; PassSecure ships with the NIST standards already.
 
 ## Limits you should know
 

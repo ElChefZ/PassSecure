@@ -4,7 +4,7 @@
 
 ### Bloquea una carpeta con contraseña. Se abre cuando la necesitas y se bloquea sola cuando la cierras.
 
-![Estado: beta](https://img.shields.io/badge/estado-beta-orange) ![Licencia: Apache-2.0](https://img.shields.io/badge/licencia-Apache--2.0-blue) ![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-16243f) ![Linux: Omarchy](https://img.shields.io/badge/Linux-Omarchy%204.5-16243f) ![.NET 10](https://img.shields.io/badge/.NET-10-512bd4)
+![Precio: gratis](https://img.shields.io/badge/precio-gratis-brightgreen) ![Estado: beta](https://img.shields.io/badge/estado-beta-orange) ![Licencia: Apache-2.0](https://img.shields.io/badge/licencia-Apache--2.0-blue) ![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-16243f) ![Linux: Omarchy](https://img.shields.io/badge/Linux-Omarchy%204.5-16243f) ![.NET 10](https://img.shields.io/badge/.NET-10-512bd4)
 
 [English](README.md) · [Português (BR)](README.pt-BR.md) · **🌐 Español**
 
@@ -13,6 +13,8 @@
 > [!WARNING]
 > **Software en beta. Haz una copia de seguridad de tus archivos antes de proteger una carpeta.**
 > PassSecure pasó su propio conjunto de pruebas y una revisión de seguridad interna, pero **todavía no** tuvo una auditoría independiente. Si pierdes la contraseña y las 12 palabras de recuperación, **nadie puede recuperar tus archivos**, ni siquiera el autor. Se entrega "tal cual", sin garantía (consulta la [LICENSE](LICENSE)).
+
+**100% gratuito y de código abierto.** Sin anuncios, sin cuenta, sin suscripción, sin versión de pago. Funciona totalmente sin conexión y no envía nada a ningún sitio.
 
 ## Qué hace
 
@@ -60,6 +62,47 @@ Una clave aleatoria de 256 bits cifra los archivos. Esa clave se guarda dos vece
 La criptografía viene de [BouncyCastle](https://www.bouncycastle.org/csharp/) (ML-KEM, ML-DSA, X25519), [Konscious Argon2](https://github.com/kmaragon/Konscious.Security.Cryptography) y el AES-GCM de .NET. Ningún algoritmo es casero.
 
 Detalles técnicos (en portugués): [docs/TECNICO.pt-BR.md](docs/TECNICO.pt-BR.md) · Política de seguridad: [SECURITY.md](SECURITY.md)
+
+## Comparación con otras apps
+
+| | **PassSecure** | VeraCrypt | Cryptomator | ZIP con contraseña |
+|---|---|---|---|---|
+| Gratuito y de código abierto | ✅ | ✅ | ✅ (escritorio) | ✅ |
+| Funciona en una carpeta normal, sin unidad virtual | ✅ | ❌ volumen que montar | ❌ bóveda que desbloquear | ⚠️ archivo que extraer |
+| Se bloquea sola al cerrar la ventana de la carpeta | ✅ | ❌ | ❌ | ❌ |
+| Protege solos los archivos que entren después | ✅ | ✅ mientras está montado | ✅ mientras está desbloqueado | ❌ |
+| Oculta los nombres de los archivos | ✅ | ✅ | ✅ | ❌ |
+| Palabras de recuperación si olvidas la contraseña | ✅ 12 palabras | ❌ | ✅ clave de recuperación | ❌ |
+| Protección de la contraseña por defecto | Argon2id, 1 GB | PBKDF2-SHA512 | scrypt | PBKDF2-SHA1 |
+| Criptografía poscuántica de clave pública | ✅ ML-KEM-768 + ML-DSA-65 | — sin clave pública | — | — |
+| Auditoría de seguridad independiente | ❌ todavía no | ✅ | ✅ | — |
+
+VeraCrypt y Cryptomator son excelentes y están auditados; PassSecure cambia la unidad virtual por una carpeta normal que se abre y se bloquea con la ventana.
+
+## ¿Cuánto tardarían en romperlo?
+
+Tiempo para probar **todas** las combinaciones en un PC potente de 16 núcleos, con el coste por intento que medimos en la configuración por defecto de cada app, en la misma máquina:
+
+| Contraseña | **PassSecure** | VeraCrypt | Cryptomator | ZIP (AES) |
+|---|---|---|---|---|
+| 10 millones de contraseñas más comunes | ~6 días* | ~40 horas | ~12 horas | ~2 minutos |
+| 8 letras/números aleatorios | ~360.000 años | ~99.000 años | ~31.000 años | ~81 años |
+| Mínimo de PassSecure (12 letras + 6 números aleatorios) | **~160 billones de años** | ~43 billones de años | ~14 billones de años | ~35.000 millones de años |
+| 12 palabras de recuperación (1154¹² ≈ 5,6 × 10³⁶) | muy por encima de cualquier ordenador | — | — | — |
+
+\* PassSecure ni siquiera acepta contraseñas tan cortas y obvias (18+ caracteres, 12 letras + 6 números, sin secuencias, aviso para fechas). El universo tiene unos 14.000 millones de años.
+
+Los atacantes usan tarjetas gráficas, no procesadores. Eso hace que PBKDF2 (VeraCrypt, ZIP) sea miles de veces más rápido de atacar, mientras que Argon2id con 1 GB por intento apenas se acelera: una tarjeta de 24 GB solo prueba unas 20 contraseñas a la vez. Así que la diferencia real es mayor de lo que muestra la tabla. El punto débil siempre es una contraseña previsible.
+
+## Qué es poscuántico aquí (y qué no)
+
+Un ordenador cuántico grande rompería la matemática de clave pública actual (RSA, curvas elípticas) con el algoritmo de Shor. El cifrado simétrico es distinto: el algoritmo de Grover solo reduce la fuerza a la mitad, así que AES-256 conserva unos 128 bits de seguridad, todavía fuera de alcance.
+
+- **AES-256-GCM** (contenido de los archivos) y **Argon2id** (contraseña): ya se consideran seguros frente a ordenadores cuánticos.
+- **ML-KEM-768** (NIST FIPS 203): la clave pública que permite bloquear la carpeta **sin** pedir la contraseña. Se combina con X25519, así que sigue siendo segura mientras cualquiera de las dos resista.
+- **ML-DSA-65** (NIST FIPS 204): firma los metadatos de la carpeta y los archivos bloqueados por tu equipo, para detectar archivos alterados o introducidos.
+
+Esas son las partes que las apps clásicas tendrán que cambiar antes de que lleguen los ordenadores cuánticos; PassSecure ya incluye los estándares del NIST.
 
 ## Límites que debes conocer
 
