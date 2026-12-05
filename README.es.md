@@ -88,7 +88,7 @@ VeraCrypt y Cryptomator son excelentes y están auditados; PassSecure cambia la 
 
 ## ¿Cuánto tardarían en romperlo?
 
-Tiempo para probar **todas** las combinaciones en un PC potente de 16 núcleos, con el coste por intento que medimos en la configuración por defecto de cada app, en la misma máquina:
+Tiempo para probar **todas** las combinaciones en un solo procesador de 16 núcleos (la máquina de prueba donde medimos las cuatro apps), con la configuración por defecto de cada app:
 
 | Contraseña | **PassSecure** | VeraCrypt | Cryptomator | ZIP (AES) |
 |---|---|---|---|---|

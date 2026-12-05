@@ -88,7 +88,7 @@ VeraCrypt and Cryptomator are excellent and audited; PassSecure trades a virtual
 
 ## How long would it take to crack?
 
-Time to try **every** combination on a strong 16-core PC, using the cost per guess we measured for each app's default settings on the same machine:
+Time to try **every** combination on a single 16-core CPU (the test machine we benchmarked all four apps on), using each app's default settings:
 
 | Password | **PassSecure** | VeraCrypt | Cryptomator | ZIP (AES) |
 |---|---|---|---|---|

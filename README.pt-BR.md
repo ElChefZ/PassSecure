@@ -88,7 +88,7 @@ VeraCrypt e Cryptomator são excelentes e auditados; o PassSecure troca o drive 
 
 ## Quanto tempo levaria para quebrar?
 
-Tempo para testar **todas** as combinações num PC forte de 16 núcleos, usando o custo por tentativa que medimos nas configurações padrão de cada app, na mesma máquina:
+Tempo para testar **todas** as combinações num único processador de 16 núcleos (a máquina de teste onde medimos os quatro apps), com as configurações padrão de cada app:
 
 | Senha | **PassSecure** | VeraCrypt | Cryptomator | ZIP (AES) |
 |---|---|---|---|---|
