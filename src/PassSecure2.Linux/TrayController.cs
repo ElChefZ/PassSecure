@@ -215,7 +215,8 @@ public sealed class TrayController : IDisposable
 
     private static void ShowInFileManager(string folder)
     {
-        if (!SystemTools.Launch("nautilus", "--new-window", folder)) SystemTools.Launch("xdg-open", folder);
+        // Gerenciador de arquivos padrão (Folio ou Nautilus); o Nautilus fica de reserva.
+        if (!SystemTools.Launch("xdg-open", folder)) SystemTools.Launch("nautilus", "--new-window", folder);
     }
 
     /// <summary>Tranca a pasta (roda fora da thread da interface). Com <paramref name="forceGrace"/>, antes fecha

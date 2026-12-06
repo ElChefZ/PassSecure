@@ -8,7 +8,7 @@ namespace PassSecure2.Linux;
 /// Sinais: (1) o programa tem o arquivo aberto (/proc/PID/fd); (2) foi iniciado com um caminho da pasta
 /// (/proc/PID/cmdline, ex.: duplo clique no Nautilus); (3) opcional, o título da janela no Hyprland mostra
 /// o nome de um arquivo da pasta. Primeiro pede para fechar (SIGTERM); quem não fechar no prazo é encerrado
-/// (SIGKILL) e o que não foi salvo se perde. Nunca toca no Nautilus, no Hyprland, na barra, no sistema nem no próprio app.
+/// (SIGKILL) e o que não foi salvo se perde. Nunca toca no Nautilus, no Folio, no Hyprland, na barra, no sistema nem no próprio app.
 /// </summary>
 internal static class FileLockers
 {
@@ -19,7 +19,7 @@ internal static class FileLockers
     // Nunca fechar.
     private static readonly HashSet<string> Untouchable = new(StringComparer.Ordinal)
     {
-        "nautilus", "Hyprland", "hyprland", "quickshell", "qs", "systemd", "dbus-daemon", "dbus-broker", "dbus-broker-launch",
+        "nautilus", "folio", "Hyprland", "hyprland", "quickshell", "qs", "systemd", "dbus-daemon", "dbus-broker", "dbus-broker-launch",
         "gvfsd", "gvfsd-fuse", "gvfsd-metadata", "gvfs-udisks2-volume-monitor", "xdg-desktop-portal",
         "xdg-desktop-portal-gtk", "xdg-desktop-portal-hyprland", "xdg-document-portal", "sddm", "uwsm", "uwsm-app",
         "PassSecure", "passsecure", "pipewire", "wireplumber", "gnome-keyring-daemon", "polkitd", "hypridle", "hyprlock",
