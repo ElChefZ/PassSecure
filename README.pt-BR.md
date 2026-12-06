@@ -26,7 +26,7 @@
 
 Escolha uma pasta e crie uma senha. O PassSecure criptografa todos os arquivos dela e esconde os nomes. Depois disso:
 
-- **Abrir a pasta** no Explorador de Arquivos (Windows) ou no Nautilus (Linux) pede a senha e descriptografa tudo.
+- **Abrir a pasta** no Explorador de Arquivos (Windows) ou no Folio / Nautilus (Linux) pede a senha e descriptografa tudo.
 - **Fechar a janela da pasta** criptografa tudo de novo. Trancar não pede senha.
 - **Arquivos novos** colocados numa pasta trancada são criptografados sozinhos em segundos.
 - **Desligar, suspender ou reiniciar** com a pasta aberta tranca antes.
@@ -43,7 +43,7 @@ Baixe a versão mais recente na página [Releases](../../releases).
 | Sistema | Arquivo | Observações |
 |---|---|---|
 | Windows 10 / 11 (x64) | `PassSecure-win-x64.exe` | Arquivo único, sem instalação. O .exe **ainda não tem assinatura digital**, então o SmartScreen pode avisar: *Mais informações → Executar assim mesmo*. |
-| Linux, Omarchy 4.5 (x64) | `PassSecure-linux-x64.tar.gz` | Extraia e rode `bash linux/install.sh`. Precisa do Nautilus e do nautilus-python. Veja [linux/LEIA-ME.md](linux/LEIA-ME.md). |
+| Linux, Omarchy 4.5 (x64) | `PassSecure-linux-x64.tar.gz` | Extraia e rode `bash linux/install.sh`. Funciona com o Folio (gerenciador padrão do Omarchy) e com o Nautilus; o menu do botão direito precisa do Nautilus + nautilus-python. Veja [linux/LEIA-ME.md](linux/LEIA-ME.md). |
 
 Confira o download com o `SHA256SUMS.txt` da release.
 

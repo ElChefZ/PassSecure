@@ -26,7 +26,7 @@
 
 Pick a folder and set a password. PassSecure encrypts every file inside it and hides the names. After that:
 
-- **Opening the folder** in File Explorer (Windows) or Nautilus (Linux) asks for the password and decrypts everything.
+- **Opening the folder** in File Explorer (Windows) or Folio / Nautilus (Linux) asks for the password and decrypts everything.
 - **Closing the folder window** encrypts everything again. No password needed to lock.
 - **New files** dropped into a locked folder are encrypted on their own within seconds.
 - **Shutting down, sleeping or restarting** with the folder open locks it first.
@@ -43,7 +43,7 @@ Get the latest build on the [Releases](../../releases) page.
 | System | File | Notes |
 |---|---|---|
 | Windows 10 / 11 (x64) | `PassSecure-win-x64.exe` | Single file, no install. The .exe is **not code-signed yet**, so SmartScreen may warn: *More info → Run anyway*. |
-| Linux, Omarchy 4.5 (x64) | `PassSecure-linux-x64.tar.gz` | Extract and run `bash linux/install.sh`. Needs Nautilus + nautilus-python. See [linux/LEIA-ME.md](linux/LEIA-ME.md). |
+| Linux, Omarchy 4.5 (x64) | `PassSecure-linux-x64.tar.gz` | Extract and run `bash linux/install.sh`. Works with Folio (Omarchy's default file manager) and Nautilus; the right-click menu needs Nautilus + nautilus-python. See [linux/LEIA-ME.md](linux/LEIA-ME.md). |
 
 Check the download against `SHA256SUMS.txt` in the release.
 

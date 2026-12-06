@@ -26,7 +26,7 @@
 
 Elige una carpeta y crea una contraseña. PassSecure cifra todos los archivos que contiene y oculta los nombres. A partir de ahí:
 
-- **Abrir la carpeta** en el Explorador de archivos (Windows) o en Nautilus (Linux) pide la contraseña y descifra todo.
+- **Abrir la carpeta** en el Explorador de archivos (Windows) o en Folio / Nautilus (Linux) pide la contraseña y descifra todo.
 - **Cerrar la ventana de la carpeta** vuelve a cifrar todo. Bloquear no pide contraseña.
 - **Los archivos nuevos** que entren en una carpeta bloqueada se cifran solos en segundos.
 - **Apagar, suspender o reiniciar** con la carpeta abierta la bloquea antes.
@@ -43,7 +43,7 @@ Descarga la última versión en la página de [Releases](../../releases).
 | Sistema | Archivo | Notas |
 |---|---|---|
 | Windows 10 / 11 (x64) | `PassSecure-win-x64.exe` | Un solo archivo, sin instalación. El .exe **todavía no tiene firma digital**, así que SmartScreen puede avisar: *Más información → Ejecutar de todas formas*. |
-| Linux, Omarchy 4.5 (x64) | `PassSecure-linux-x64.tar.gz` | Extrae y ejecuta `bash linux/install.sh`. Necesita Nautilus y nautilus-python. Consulta [linux/LEIA-ME.md](linux/LEIA-ME.md). |
+| Linux, Omarchy 4.5 (x64) | `PassSecure-linux-x64.tar.gz` | Extrae y ejecuta `bash linux/install.sh`. Funciona con Folio (el gestor de archivos por defecto de Omarchy) y con Nautilus; el menú del botón derecho necesita Nautilus + nautilus-python. Consulta [linux/LEIA-ME.md](linux/LEIA-ME.md). |
 
 Comprueba la descarga con el `SHA256SUMS.txt` de la release.
 
