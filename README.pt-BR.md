@@ -38,7 +38,12 @@ Quem copiar a pasta, ou ligar o seu PC por um pendrive, vê só arquivos de nome
 
 ## Download
 
-Baixe a versão mais recente na página [Releases](../../releases).
+<p align="center">
+<a href="https://github.com/ElChefZ/PassSecure/releases/download/v0.9.2-beta/PassSecure-win-x64.exe"><img src="https://img.shields.io/badge/%E2%AC%87%20Baixar%20para%20Windows-PassSecure%200.9.2%20beta-2ea44f?style=for-the-badge&logo=windows11&logoColor=white" alt="⬇ Baixar para Windows PassSecure 0.9.2 beta" height="40"></a>
+<a href="https://github.com/ElChefZ/PassSecure/releases/download/v0.9.2-beta/PassSecure-linux-x64.tar.gz"><img src="https://img.shields.io/badge/%E2%AC%87%20Baixar%20para%20Linux-Omarchy%20x64-16243f?style=for-the-badge&logo=linux&logoColor=white" alt="⬇ Baixar para Linux Omarchy x64" height="40"></a>
+</p>
+
+<sub>Grátis · Windows: 75 MB, arquivo único, sem instalação · Linux: 41 MB · versões anteriores na página [Releases](../../releases)</sub>
 
 | Sistema | Arquivo | Observações |
 |---|---|---|
