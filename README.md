@@ -39,15 +39,16 @@ Someone who copies the folder, or boots your PC from a USB stick, sees only file
 ## Download
 
 <p align="center">
-<a href="https://github.com/ElChefZ/PassSecure/releases/download/v0.9.2-beta/PassSecure-win-x64.exe"><img src="https://img.shields.io/badge/Download%20for%20Windows-PassSecure%200.9.2%20beta-2ea44f?style=for-the-badge" alt="⬇ Download for Windows PassSecure 0.9.2 beta" height="40"></a>
+<a href="https://github.com/ElChefZ/PassSecure/releases/download/v0.9.2-beta/PassSecure-Setup-0.9.2-beta-win-x64.exe"><img src="https://img.shields.io/badge/Download%20for%20Windows-PassSecure%200.9.2%20beta-2ea44f?style=for-the-badge" alt="⬇ Download for Windows PassSecure 0.9.2 beta" height="40"></a>
 <a href="https://github.com/ElChefZ/PassSecure/releases/download/v0.9.2-beta/PassSecure-linux-x64.tar.gz"><img src="https://img.shields.io/badge/Download%20for%20Linux-Omarchy%20x64-16243f?style=for-the-badge&logo=linux&logoColor=white" alt="⬇ Download for Linux Omarchy x64" height="40"></a>
 </p>
 
-<sub>Free · Windows: 75 MB, single file, no install · Linux: 41 MB · older versions on the [Releases](../../releases) page</sub>
+<sub>Free · Windows: 70 MB installer (Start menu shortcut + uninstaller; portable .exe also available) · Linux: 41 MB · older versions on the [Releases](../../releases) page</sub>
 
 | System | File | Notes |
 |---|---|---|
-| Windows 10 / 11 (x64) | `PassSecure-win-x64.exe` | Single file, no install. The .exe is **not code-signed yet**, so SmartScreen may warn: *More info → Run anyway*. |
+| Windows 10 / 11 (x64) | `PassSecure-Setup-0.9.2-beta-win-x64.exe` | **Recommended.** Installer: no admin needed, Start menu and optional desktop shortcut, optional start with Windows, uninstall from Settings → Apps. Your protected folders are never touched by uninstall. |
+| Windows 10 / 11 (x64), portable | `PassSecure-win-x64.exe` | Single file, no install. The .exe is **not code-signed yet**, so SmartScreen may warn: *More info → Run anyway*. |
 | Linux, Omarchy 4.5 (x64) | `PassSecure-linux-x64.tar.gz` | Extract and run `bash linux/install.sh`. Works with Folio (Omarchy's default file manager) and Nautilus; the right-click menu needs Nautilus + nautilus-python. See [linux/LEIA-ME.md](linux/LEIA-ME.md). |
 
 Check the download against `SHA256SUMS.txt` in the release.

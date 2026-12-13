@@ -39,15 +39,16 @@ Quien copie la carpeta, o arranque tu PC desde un USB, solo ve archivos con nomb
 ## Descarga
 
 <p align="center">
-<a href="https://github.com/ElChefZ/PassSecure/releases/download/v0.9.2-beta/PassSecure-win-x64.exe"><img src="https://img.shields.io/badge/Descargar%20para%20Windows-PassSecure%200.9.2%20beta-2ea44f?style=for-the-badge" alt="⬇ Descargar para Windows PassSecure 0.9.2 beta" height="40"></a>
+<a href="https://github.com/ElChefZ/PassSecure/releases/download/v0.9.2-beta/PassSecure-Setup-0.9.2-beta-win-x64.exe"><img src="https://img.shields.io/badge/Descargar%20para%20Windows-PassSecure%200.9.2%20beta-2ea44f?style=for-the-badge" alt="⬇ Descargar para Windows PassSecure 0.9.2 beta" height="40"></a>
 <a href="https://github.com/ElChefZ/PassSecure/releases/download/v0.9.2-beta/PassSecure-linux-x64.tar.gz"><img src="https://img.shields.io/badge/Descargar%20para%20Linux-Omarchy%20x64-16243f?style=for-the-badge&logo=linux&logoColor=white" alt="⬇ Descargar para Linux Omarchy x64" height="40"></a>
 </p>
 
-<sub>Gratis · Windows: 75 MB, un solo archivo, sin instalación · Linux: 41 MB · versiones anteriores en la página de [Releases](../../releases)</sub>
+<sub>Gratis · Windows: instalador de 70 MB (acceso en el menú Inicio + desinstalador; .exe portátil también disponible) · Linux: 41 MB · versiones anteriores en la página de [Releases](../../releases)</sub>
 
 | Sistema | Archivo | Notas |
 |---|---|---|
-| Windows 10 / 11 (x64) | `PassSecure-win-x64.exe` | Un solo archivo, sin instalación. El .exe **todavía no tiene firma digital**, así que SmartScreen puede avisar: *Más información → Ejecutar de todas formas*. |
+| Windows 10 / 11 (x64) | `PassSecure-Setup-0.9.2-beta-win-x64.exe` | **Recomendado.** Instalador: no pide administrador, acceso en el menú Inicio y (opcional) en el escritorio, opción de iniciar con Windows, se desinstala en Configuración → Aplicaciones. La desinstalación nunca toca tus carpetas protegidas. |
+| Windows 10 / 11 (x64), portátil | `PassSecure-win-x64.exe` | Un solo archivo, sin instalación. El .exe **todavía no tiene firma digital**, así que SmartScreen puede avisar: *Más información → Ejecutar de todas formas*. |
 | Linux, Omarchy 4.5 (x64) | `PassSecure-linux-x64.tar.gz` | Extrae y ejecuta `bash linux/install.sh`. Funciona con Folio (el gestor de archivos por defecto de Omarchy) y con Nautilus; el menú del botón derecho necesita Nautilus + nautilus-python. Consulta [linux/LEIA-ME.md](linux/LEIA-ME.md). |
 
 Comprueba la descarga con el `SHA256SUMS.txt` de la release.

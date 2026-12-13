@@ -11,7 +11,7 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-echo [1/2] Rodando os testes... (resultado em build-log.txt)
+echo [1/3] Rodando os testes... (resultado em build-log.txt)
 dotnet test tests\PassSecure2.Core.Tests -c Release > build-log.txt 2>&1
 if errorlevel 1 (
   type build-log.txt
@@ -39,7 +39,7 @@ if not errorlevel 1 (
   pause >nul
   goto waitclose
 )
-echo [2/2] Gerando publish\PassSecure2.exe ...
+echo [2/3] Gerando publish\PassSecure2.exe ...
 dotnet publish src\PassSecure2.App -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o publish >> build-log.txt 2>&1
 if errorlevel 1 (
   type build-log.txt
@@ -47,6 +47,20 @@ if errorlevel 1 (
   echo A GERACAO DO .EXE FALHOU. Avise o Claude: o erro esta em build-log.txt
   pause
   exit /b 1
+)
+echo [3/3] Gerando o instalador (release\PassSecure-Setup-...exe) ...
+set "ISCC=%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe"
+if not exist "%ISCC%" set "ISCC=%ProgramFiles(x86)%\Inno Setup 6\ISCC.exe"
+if not exist "%ISCC%" (
+  echo Inno Setup nao encontrado. Para gerar o instalador rode:  winget install JRSoftware.InnoSetup
+  echo O .exe solto em publish\ foi gerado normalmente.
+) else (
+  "%ISCC%" /Qp installer\PassSecure2.iss >> build-log.txt 2>&1
+  if errorlevel 1 (
+    echo A GERACAO DO INSTALADOR FALHOU. Avise o Claude: o erro esta em build-log.txt
+  ) else (
+    echo Instalador pronto na pasta release\
+  )
 )
 echo.
 echo PRONTO: publish\PassSecure2.exe atualizado.
