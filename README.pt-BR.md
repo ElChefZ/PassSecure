@@ -8,6 +8,10 @@
 
 [English](README.md) · **🌐 Português (BR)** · [Español](README.es.md)
 
+
+<a href="https://github.com/ElChefZ/PassSecure/releases/download/v0.9.2-beta/PassSecure-Setup-0.9.2-beta-win-x64.exe"><img src="https://img.shields.io/badge/Baixar%20para%20Windows-PassSecure%200.9.2%20beta-2ea44f?style=for-the-badge" alt="⬇ Baixar para Windows PassSecure 0.9.2 beta" height="40"></a>
+<a href="https://github.com/ElChefZ/PassSecure/releases/download/v0.9.2-beta/PassSecure-linux-x64.tar.gz"><img src="https://img.shields.io/badge/Baixar%20para%20Linux-Omarchy%20x64-16243f?style=for-the-badge&logo=linux&logoColor=white" alt="⬇ Baixar para Linux Omarchy x64" height="40"></a>
+
 </div>
 
 > [!WARNING]
